@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Properties — Prestige Estates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0A1628;
+      --navy2:    #112240;
+      --ivory:    #F8F4EE;
+      --ivory2:   #EDE8DF;
+      --ivory3:   #E2DDD4;
+      --gold:     #C9A84C;
+      --gold2:    #E8C96A;
+      --sage:     #8FA88E;
+      --charcoal: #2D3748;
+      --text:     #4A5568;
+      --muted:    #718096;
+      --white:    #FFFFFF;
+      --red:      #E53E3E;
+      --sidebar:  280px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 68px;
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.22);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 34px; height: 34px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 18px; height: 18px; fill: var(--navy); }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost-sm {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      padding: 8px 18px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold-sm {
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--navy); background: var(--gold);
+      text-decoration: none; padding: 8px 20px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .btn-gold-sm:hover { background: var(--gold2); }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      margin-top: 68px;
+      background: var(--navy2);
+      padding: 42px 40px 0;
+    }
+    .page-header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb svg { width: 10px; height: 10px; stroke: rgba(255,255,255,0.3); fill: none; }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .page-header-sub {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+    }
+
+    /* Top quick-search bar */
+    .top-search {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--white);
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
+    }
+    .ts-field {
+      flex: 1;
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 20px;
+      border-right: 1px solid var(--ivory2);
+    }
+    .ts-field svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; flex-shrink: 0; }
+    .ts-field input {
+      border: none; outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      width: 100%;
+      background: transparent;
+    }
+    .ts-field input::placeholder { color: #a0aec0; }
+    .ts-select {
+      padding: 14px 20px;
+      border-right: 1px solid var(--ivory2);
+      position: relative;
+    }
+    .ts-select select {
+      border: none; outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      background: transparent;
+      appearance: none;
+      padding-right: 20px;
+      cursor: pointer;
+    }
+    .ts-select::after {
+      content: '▾';
+      position: absolute; right: 8px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem; color: var(--muted);
+      pointer-events: none;
+    }
+    .ts-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 14px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      transition: background 0.2s;
+    }
+    .ts-btn:hover { background: var(--gold2); }
+    .ts-btn svg { width: 15px; height: 15px; }
+
+    /* ─── MAIN LAYOUT ─── */
+    .listings-layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      gap: 0;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: var(--sidebar);
+      background: var(--white);
+      border-right: 1px solid var(--ivory3);
+      position: sticky;
+      top: 68px;
+      height: calc(100vh - 68px);
+      overflow-y: auto;
+      padding: 0 0 40px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--ivory3) transparent;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--ivory3); border-radius: 4px; }
+
+    .sidebar-header {
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid var(--ivory2);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sidebar-header h3 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .clear-btn {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .clear-btn:hover { color: var(--navy); }
+
+    .filter-section {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--ivory2);
+    }
+    .filter-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .filter-title svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; transition: transform 0.2s; }
+    .filter-title.collapsed svg { transform: rotate(-90deg); }
+
+    /* Status tabs */
+    .status-tabs {
+      display: flex; gap: 6px;
+    }
+    .stab-pill {
+      flex: 1; text-align: center;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ivory3);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+    }
+    .stab-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Property type chips */
+    .type-chips {
+      display: flex; flex-wrap: wrap; gap: 7px;
+    }
+    .type-chip {
+      font-size: 0.77rem; font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--ivory3);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+    }
+    .type-chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Price range */
+    .price-inputs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .price-input-wrap {
+      position: relative;
+    }
+    .price-input-wrap span {
+      position: absolute; left: 10px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.82rem; color: var(--muted); font-weight: 500;
+    }
+    .price-input-wrap input {
+      width: 100%;
+      border: 1.5px solid var(--ivory3);
+      border-radius: 6px;
+      padding: 9px 10px 9px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .price-input-wrap input:focus { border-color: var(--gold); }
+
+    /* Range slider */
+    .range-slider {
+      position: relative;
+      height: 4px;
+      background: var(--ivory3);
+      border-radius: 4px;
+      margin: 8px 0 4px;
+    }
+    .range-track {
+      position: absolute;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+      left: 0%; right: 40%;
+    }
+    input[type=range] {
+      position: absolute;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      appearance: none;
+      pointer-events: none;
+      top: 0; left: 0;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px; height: 16px;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      cursor: pointer;
+      pointer-events: all;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    /* Beds/Baths pills */
+    .bed-pills {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .bed-pill {
+      font-size: 0.8rem; font-weight: 600;
+      width: 42px; height: 36px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ivory3);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bed-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Checkboxes */
+    .amenity-list { display: flex; flex-direction: column; gap: 12px; }
+    .amenity-item {
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer;
+    }
+    .amenity-item input[type=checkbox] {
+      width: 16px; height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .amenity-label {
+      font-size: 0.84rem;
+      color: var(--text);
+      user-select: none;
+    }
+
+    /* Square footage */
+    .sqft-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sqft-input {
+      border: 1.5px solid var(--ivory3);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .sqft-input:focus { border-color: var(--gold); }
+
+    .apply-btn {
+      margin: 0 24px;
+      width: calc(100% - 48px);
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 7px;
+      padding: 13px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: background 0.2s;
+    }
+    .apply-btn:hover { background: var(--gold); color: var(--navy); }
+
+    /* ─── RESULTS AREA ─── */
+    .results-area {
+      padding: 28px 36px 60px;
+      background: var(--ivory);
+    }
+
+    /* Toolbar */
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .results-count {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .results-count strong {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .toolbar-right {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .sort-wrap {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sort-wrap label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sort-select {
+      border: 1.5px solid var(--ivory3);
+      border-radius: 6px;
+      padding: 8px 32px 8px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      background: var(--white);
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23718096' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: border-color 0.2s;
+    }
+    .sort-select:focus { border-color: var(--gold); }
+
+    /* View toggle */
+    .view-toggle {
+      display: flex;
+      border: 1.5px solid var(--ivory3);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .vt-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: background 0.2s;
+    }
+    .vt-btn svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; }
+    .vt-btn.active { background: var(--navy); }
+    .vt-btn.active svg { stroke: var(--white); }
+    .vt-btn:hover:not(.active) { background: var(--ivory2); }
+
+    /* Active filters strip */
+    .active-filters {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 22px;
+    }
+    .af-tag {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 600;
+      background: var(--navy);
+      color: var(--white);
+      padding: 5px 12px 5px 14px;
+      border-radius: 20px;
+    }
+    .af-tag button {
+      background: none; border: none;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer; font-size: 0.9rem;
+      line-height: 1; padding: 0; margin: 0;
+      transition: color 0.2s;
+    }
+    .af-tag button:hover { color: var(--gold); }
+
+    /* ─── PROPERTY GRID ─── */
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .prop-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    .prop-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(10,22,40,0.06);
+      transition: box-shadow 0.3s, transform 0.25s;
+      cursor: pointer;
+      position: relative;
+    }
+    .prop-card:hover {
+      box-shadow: 0 10px 36px rgba(10,22,40,0.13);
+      transform: translateY(-4px);
+    }
+    .prop-card.featured {
+      border: 2px solid var(--gold);
+    }
+    .prop-card.featured::before {
+      content: '⭐ Featured';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      z-index: 3;
+    }
+
+    /* List view card */
+    .prop-grid.list-view .prop-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      border-radius: 10px;
+    }
+    .prop-grid.list-view .prop-img-wrap {
+      height: 100%;
+      min-height: 200px;
+    }
+
+    .prop-img-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+    .prop-card.featured .prop-img-wrap { height: 196px; }
+    .prop-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .prop-card:hover .prop-img-wrap img { transform: scale(1.05); }
+
+    .prop-badge {
+      position: absolute;
+      bottom: 12px; left: 12px;
+      padding: 4px 11px;
+      border-radius: 4px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .badge-sale { background: var(--gold); color: var(--navy); }
+    .badge-rent { background: var(--sage); color: var(--white); }
+    .badge-new  { background: var(--navy); color: var(--gold); }
+
+    .prop-img-actions {
+      position: absolute;
+      top: 12px; right: 12px;
+      display: flex; flex-direction: column; gap: 6px;
+      z-index: 2;
+    }
+    .img-action-btn {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.9);
+      border: none; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .img-action-btn:hover { background: var(--white); transform: scale(1.1); }
+    .img-action-btn svg { width: 14px; height: 14px; stroke: var(--navy); fill: none; }
+    .img-action-btn.faved svg { stroke: var(--gold); fill: var(--gold); }
+
+    .photo-count {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      background: rgba(10,22,40,0.7);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 10px;
+      display: flex; align-items: center; gap: 5px;
+      backdrop-filter: blur(4px);
+    }
+    .photo-count svg { width: 11px; height: 11px; stroke: currentColor; fill: none; }
+
+    .prop-body { padding: 20px 20px 18px; }
+    .prop-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .prop-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .prop-title {
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .prop-loc {
+      font-size: 0.78rem; color: var(--muted);
+      display: flex; align-items: center; gap: 5px;
+      margin-bottom: 14px;
+    }
+    .prop-loc svg { width: 12px; height: 12px; stroke: var(--gold); fill: none; flex-shrink: 0; }
+
+    .prop-meta {
+      display: flex; gap: 0;
+      border-top: 1px solid var(--ivory2);
+      padding-top: 14px;
+    }
+    .pmeta {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+      border-right: 1px solid var(--ivory2);
+    }
+    .pmeta:last-child { border-right: none; }
+    .pmeta svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; }
+    .pmeta-val { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+    .pmeta-key { font-size: 0.63rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+
+    /* ─── LIST VIEW EXTRA ─── */
+    .prop-grid.list-view .prop-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prop-grid.list-view .prop-meta {
+      margin-top: auto;
+    }
+    .prop-grid.list-view .prop-description {
+      display: block;
+    }
+    .prop-description {
+      display: none;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .list-view-cta {
+      display: none;
+    }
+    .prop-grid.list-view .list-view-cta {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ivory2);
+    }
+    .btn-view-details {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-view-details:hover { background: var(--gold); color: var(--navy); }
+    .btn-contact-agent {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ivory3);
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-contact-agent:hover { border-color: var(--navy); color: var(--navy); }
+
+    /* ─── PAGINATION ─── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 52px;
+    }
+    .pag-btn {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ivory3);
+      background: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pag-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .pag-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 700; }
+    .pag-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; }
+    .pag-dots { color: var(--muted); font-size: 1rem; padding: 0 4px; }
+
+    /* ─── MAP TOGGLE BANNER ─── */
+    .map-banner {
+      background: var(--navy2);
+      border-radius: 10px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .map-banner-left {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .map-icon {
+      width: 40px; height: 40px;
+      background: rgba(201,168,76,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; }
+    .map-banner-text { font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+    .map-banner-text strong { color: var(--white); font-weight: 600; }
+    .btn-map {
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--gold); color: var(--navy);
+      border: none; border-radius: 6px;
+      padding: 10px 22px;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-map:hover { background: var(--gold2); }
+    .btn-map svg { width: 14px; height: 14px; stroke: var(--navy); fill: none; }
+
+    /* ─── NO RESULTS ─── */
+    .no-results {
+      text-align: center;
+      padding: 80px 20px;
+      display: none;
+    }
+    .no-results.visible { display: block; }
+    .no-results svg { width: 64px; height: 64px; stroke: var(--ivory3); fill: none; margin-bottom: 20px; }
+    .no-results h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--navy); margin-bottom: 10px;
+    }
+    .no-results p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ─── MOBILE FILTER DRAWER ─── */
+    .mob-filter-bar {
+      display: none;
+      padding: 14px 20px;
+      background: var(--white);
+      border-bottom: 1px solid var(--ivory2);
+      gap: 10px;
+      align-items: center;
+    }
+    .mob-filter-btn {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 600;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 6px;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+    .mob-filter-btn svg { width: 15px; height: 15px; stroke: var(--white); fill: none; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060E1A;
+      padding: 40px 40px 24px;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; }
+    .footer-bottom-links { display: flex; gap: 20px; list-style: none; }
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .prop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      :root { --sidebar: 0px; }
+      .listings-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mob-filter-bar { display: flex; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .page-header { padding: 32px 20px 0; }
+      .results-area { padding: 20px 20px 48px; }
+      .top-search { flex-direction: column; border-radius: 8px 8px 0 0; }
+      .ts-field, .ts-select { border-right: none; border-bottom: 1px solid var(--ivory2); }
+    }
+    @media (max-width: 600px) {
+      .prop-grid { grid-template-columns: 1fr; }
+      .prop-grid.list-view .prop-card { grid-template-columns: 1fr; }
+      .prop-grid.list-view .prop-img-wrap { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg>
+    </div>
+    <span class="nav-logo-text">Prestige<span>Estates</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html" class="active">Properties</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="agents.html">Agents</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="index.html" class="btn-ghost-sm">Home</a>
+    <a href="contact.html" class="btn-gold-sm">List Property</a>
+  </div>
+</nav>
+
+<!-- ─── PAGE HEADER ─── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Properties</span>
+    </div>
+    <h1>Browse All Properties</h1>
+    <p class="page-header-sub">12,400+ listings across the finest neighbourhoods in the United States</p>
+
+    <div class="top-search">
+      <div class="ts-field">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2">
+          <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search by city, neighbourhood, ZIP, or address…" />
+      </div>
+      <div class="ts-select">
+        <select id="typeSelect" onchange="applyFilters()">
+          <option value="">All Property Types</option>
+          <option value="House">House</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Villa">Villa</option>
+          <option value="Penthouse">Penthouse</option>
+          <option value="Condo">Condo</option>
+          <option value="Commercial">Commercial</option>
+        </select>
+      </div>
+      <div class="ts-select">
+        <select id="statusSelect" onchange="applyFilters()">
+          <option value="">Buy or Rent</option>
+          <option value="For Sale">For Sale</option>
+          <option value="For Rent">For Rent</option>
+          <option value="New">New Development</option>
+        </select>
+      </div>
+      <button class="ts-btn" onclick="applyFilters()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile filter bar -->
+<div class="mob-filter-bar">
+  <button class="mob-filter-btn" onclick="toggleMobSidebar()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="11" y2="18"/></svg>
+    Filters
+  </button>
+  <select class="sort-select" style="flex:1;" onchange="applyFilters()">
+    <option>Newest First</option>
+    <option>Price: Low to High</option>
+    <option>Price: High to Low</option>
+    <option>Most Popular</option>
+  </select>
+</div>
+
+<!-- ─── MAIN LAYOUT ─── -->
+<div style="max-width:1400px; margin:0 auto; display:grid; grid-template-columns: var(--sidebar, 280px) 1fr;" id="mainLayout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Filters</h3>
+      <button class="clear-btn" onclick="clearAllFilters()">Clear All</button>
+    </div>
+
+    <!-- Status -->
+    <div class="filter-section">
+      <div class="filter-title">Listing Status
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="status-tabs">
+        <button class="stab-pill active" onclick="setStatus(this,'')">All</button>
+        <button class="stab-pill" onclick="setStatus(this,'For Sale')">Buy</button>
+        <button class="stab-pill" onclick="setStatus(this,'For Rent')">Rent</button>
+        <button class="stab-pill" onclick="setStatus(this,'New')">New</button>
+      </div>
+    </div>
+
+    <!-- Property Type -->
+    <div class="filter-section">
+      <div class="filter-title">Property Type
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="type-chips">
+        <button class="type-chip active" onclick="toggleType(this,'')">Any</button>
+        <button class="type-chip" onclick="toggleType(this,'House')">House</button>
+        <button class="type-chip" onclick="toggleType(this,'Apartment')">Apartment</button>
+        <button class="type-chip" onclick="toggleType(this,'Villa')">Villa</button>
+        <button class="type-chip" onclick="toggleType(this,'Penthouse')">Penthouse</button>
+        <button class="type-chip" onclick="toggleType(this,'Condo')">Condo</button>
+        <button class="type-chip" onclick="toggleType(this,'Commercial')">Commercial</button>
+      </div>
+    </div>
+
+    <!-- Price Range -->
+    <div class="filter-section">
+      <div class="filter-title">Price Range
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="price-inputs">
+        <div class="price-input-wrap">
+          <span>$</span>
+          <input type="number" id="minPrice" placeholder="Min" oninput="applyFilters()" />
+        </div>
+        <div class="price-input-wrap">
+          <span>$</span>
+          <input type="number" id="maxPrice" placeholder="Max" oninput="applyFilters()" />
+        </div>
+      </div>
+      <div class="range-slider">
+        <div class="range-track" id="rangeTrack"></div>
+        <input type="range" min="0" max="10000000" value="0" id="priceMin" oninput="syncRange('min')"/>
+        <input type="range" min="0" max="10000000" value="10000000" id="priceMax" oninput="syncRange('max')"/>
+      </div>
+    </div>
+
+    <!-- Bedrooms -->
+    <div class="filter-section">
+      <div class="filter-title">Bedrooms
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="bed-pills">
+        <button class="bed-pill active" onclick="setBed(this,0)">Any</button>
+        <button class="bed-pill" onclick="setBed(this,1)">1+</button>
+        <button class="bed-pill" onclick="setBed(this,2)">2+</button>
+        <button class="bed-pill" onclick="setBed(this,3)">3+</button>
+        <button class="bed-pill" onclick="setBed(this,4)">4+</button>
+        <button class="bed-pill" onclick="setBed(this,5)">5+</button>
+      </div>
+    </div>
+
+    <!-- Bathrooms -->
+    <div class="filter-section">
+      <div class="filter-title">Bathrooms
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="bed-pills">
+        <button class="bed-pill active" onclick="setBath(this,0)">Any</button>
+        <button class="bed-pill" onclick="setBath(this,1)">1+</button>
+        <button class="bed-pill" onclick="setBath(this,2)">2+</button>
+        <button class="bed-pill" onclick="setBath(this,3)">3+</button>
+        <button class="bed-pill" onclick="setBath(this,4)">4+</button>
+      </div>
+    </div>
+
+    <!-- Square Footage -->
+    <div class="filter-section">
+      <div class="filter-title">Square Footage
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="sqft-inputs">
+        <input class="sqft-input" type="number" placeholder="Min sq ft" id="minSqft" oninput="applyFilters()" />
+        <input class="sqft-input" type="number" placeholder="Max sq ft" id="maxSqft" oninput="applyFilters()" />
+      </div>
+    </div>
+
+    <!-- Amenities -->
+    <div class="filter-section">
+      <div class="filter-title">Amenities
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="amenity-list">
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Swimming Pool</span></label>
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Garage / Parking</span></label>
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Garden / Yard</span></label>
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Gym / Fitness Centre</span></label>
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Doorman / Concierge</span></label>
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Ocean / Water View</span></label>
+        <label class="amenity-item"><input type="checkbox" onchange="applyFilters()" /><span class="amenity-label">Pet Friendly</span></label>
+      </div>
+    </div>
+
+    <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+  </aside>
+
+  <!-- RESULTS AREA -->
+  <main class="results-area">
+
+    <!-- Map Banner -->
+    <div class="map-banner">
+      <div class="map-banner-left">
+        <div class="map-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+        </div>
+        <div class="map-banner-text">
+          <strong>View on Map</strong> — See all properties pinned on an interactive map with neighbourhood overlays
+        </div>
+      </div>
+      <button class="btn-map">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2">
+          <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        Open Map View
+      </button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="results-toolbar">
+      <div class="results-count">
+        Showing <strong id="resultCount">12</strong> of <strong>12,400+</strong> properties
+      </div>
+      <div class="toolbar-right">
+        <div class="sort-wrap">
+          <label>Sort:</label>
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+            <option value="newest">Newest First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="popular">Most Popular</option>
+            <option value="sqft">Largest First</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="vt-btn active" id="gridBtn" onclick="setView('grid')" title="Grid view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="vt-btn" id="listBtn" onclick="setView('list')" title="List view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active filters -->
+    <div class="active-filters" id="activeFilters"></div>
+
+    <!-- Grid -->
+    <div class="prop-grid" id="propGrid">
+
+      <!-- Card 1 - Featured -->
+      <div class="prop-card featured"
+        data-status="For Sale" data-type="Villa"
+        data-price="2450000" data-beds="5" data-baths="4"
+        data-sqft="4200" data-city="Malibu">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80" alt="Oceanview Villa" loading="lazy" />
+          <span class="prop-badge badge-sale">For Sale</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <button class="img-action-btn" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            24 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$2,450,000 <span>USD</span></div>
+          <div class="prop-title">Oceanview Luxury Villa with Private Infinity Pool</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Malibu, California
+          </div>
+          <p class="prop-description">A stunning cliffside villa with sweeping Pacific views, featuring a chef's kitchen, private cinema, and resort-style outdoor living areas. Delivered fully furnished.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">5</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">4</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">4,200</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="prop-card"
+        data-status="For Rent" data-type="Penthouse"
+        data-price="18500" data-beds="3" data-baths="3"
+        data-sqft="2800" data-city="Manhattan">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Manhattan Penthouse" loading="lazy" />
+          <span class="prop-badge badge-rent">For Rent</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            18 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$18,500 <span>/month</span></div>
+          <div class="prop-title">Skyline Penthouse with Panoramic City Views</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Manhattan, New York
+          </div>
+          <p class="prop-description">Top-floor penthouse with floor-to-ceiling windows, private terrace, and unobstructed skyline views. White-glove building with 24/7 doorman and rooftop lounge access.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">3</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">3</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">2,800</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="prop-card"
+        data-status="New" data-type="Villa"
+        data-price="5900000" data-beds="7" data-baths="6"
+        data-sqft="8600" data-city="Beverly Hills">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=700&q=80" alt="Beverly Hills Estate" loading="lazy" />
+          <span class="prop-badge badge-new">New</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            32 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$5,900,000 <span>USD</span></div>
+          <div class="prop-title">Contemporary Estate with Guest House & Tennis Court</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Beverly Hills, California
+          </div>
+          <p class="prop-description">Brand-new contemporary estate set behind private gates, featuring a separate guest house, championship tennis court, and resort-style pool with cabana.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">7</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">6</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">8,600</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="prop-card"
+        data-status="For Sale" data-type="Apartment"
+        data-price="895000" data-beds="2" data-baths="2"
+        data-sqft="1450" data-city="Miami">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Miami Apartment" loading="lazy" />
+          <span class="prop-badge badge-sale">For Sale</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            14 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$895,000 <span>USD</span></div>
+          <div class="prop-title">Modern Bayfront Apartment with Private Balcony</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Brickell, Miami
+          </div>
+          <p class="prop-description">Sleek waterfront apartment in the heart of Brickell. Open-plan living, gourmet kitchen, floor-to-ceiling bay views, and access to resort-class building amenities.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">2</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">2</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">1,450</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="prop-card"
+        data-status="For Sale" data-type="House"
+        data-price="1250000" data-beds="4" data-baths="3"
+        data-sqft="3100" data-city="San Francisco">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=700&q=80" alt="San Francisco House" loading="lazy" />
+          <span class="prop-badge badge-sale">For Sale</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            21 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$1,250,000 <span>USD</span></div>
+          <div class="prop-title">Renovated Victorian Home in Pacific Heights</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Pacific Heights, San Francisco
+          </div>
+          <p class="prop-description">Beautifully restored Victorian with original character details, modern chef's kitchen, and private garden patio. Walking distance to Union Street's best restaurants.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">4</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">3</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">3,100</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="prop-card"
+        data-status="For Rent" data-type="Condo"
+        data-price="5200" data-beds="1" data-baths="1"
+        data-sqft="850" data-city="Chicago">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80" alt="Chicago Condo" loading="lazy" />
+          <span class="prop-badge badge-rent">For Rent</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            11 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$5,200 <span>/month</span></div>
+          <div class="prop-title">Loft Condo in River North with Exposed Brick</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            River North, Chicago
+          </div>
+          <p class="prop-description">Industrial-chic loft with soaring ceilings, polished concrete floors, and original exposed brick. Open loft layout with fully equipped kitchen and designer finishes throughout.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">1</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">1</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">850</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="prop-card"
+        data-status="For Sale" data-type="House"
+        data-price="3750000" data-beds="6" data-baths="5"
+        data-sqft="6400" data-city="Hamptons">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Hamptons Estate" loading="lazy" />
+          <span class="prop-badge badge-sale">For Sale</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            28 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$3,750,000 <span>USD</span></div>
+          <div class="prop-title">Classic Shingle-Style Estate on 2 Acres</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            East Hampton, New York
+          </div>
+          <p class="prop-description">Classic Hamptons shingle-style home set on 2 manicured acres. Heated pool, pool house, putting green, and only minutes to ocean beaches and fine dining.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">6</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">5</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">6,400</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="prop-card"
+        data-status="For Rent" data-type="Apartment"
+        data-price="7800" data-beds="2" data-baths="2"
+        data-sqft="1200" data-city="Los Angeles">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="LA Apartment" loading="lazy" />
+          <span class="prop-badge badge-rent">For Rent</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            16 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$7,800 <span>/month</span></div>
+          <div class="prop-title">West Hollywood Designer Apartment with Pool</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            West Hollywood, Los Angeles
+          </div>
+          <p class="prop-description">Fully furnished designer apartment in the heart of WeHo. Custom Italian kitchen, smart home throughout, private parking, and resort pool with cabana.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">2</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">2</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">1,200</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="prop-card"
+        data-status="New" data-type="Condo"
+        data-price="1890000" data-beds="3" data-baths="2"
+        data-sqft="1950" data-city="Miami">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=700&q=80" alt="Miami Condo" loading="lazy" />
+          <span class="prop-badge badge-new">New</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            19 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$1,890,000 <span>USD</span></div>
+          <div class="prop-title">Pre-Construction Oceanfront Condo — Edgewater Miami</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Edgewater, Miami
+          </div>
+          <p class="prop-description">Off-plan oceanfront condominium in an architecturally significant tower. Private beach club, world-class spa, and floor-to-ceiling Biscayne Bay views. Completion 2026.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">3</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">2</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">1,950</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="prop-card"
+        data-status="For Sale" data-type="House"
+        data-price="675000" data-beds="3" data-baths="2"
+        data-sqft="2200" data-city="Austin">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=700&q=80" alt="Austin House" loading="lazy" />
+          <span class="prop-badge badge-sale">For Sale</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            17 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$675,000 <span>USD</span></div>
+          <div class="prop-title">New Build Modern Craftsman in South Congress</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            South Congress, Austin
+          </div>
+          <p class="prop-description">Energy-efficient new-build craftsman with a dedicated home office, quartz countertops, shaded back deck, and a generous yard in one of Austin's hottest neighbourhoods.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">3</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">2</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">2,200</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="prop-card"
+        data-status="For Sale" data-type="Commercial"
+        data-price="4200000" data-beds="0" data-baths="4"
+        data-sqft="9800" data-city="New York">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Commercial Space" loading="lazy" />
+          <span class="prop-badge badge-sale">For Sale</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            22 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$4,200,000 <span>USD</span></div>
+          <div class="prop-title">Premium Office Loft — Tribeca Commercial Space</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Tribeca, New York
+          </div>
+          <p class="prop-description">Full-floor Tribeca commercial loft with 14ft ceilings, exposed cast-iron columns, freight elevator access, and light on three sides. Ideal for creative studios or HQ.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <span class="pmeta-val">Commercial</span><span class="pmeta-key">Type</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">4</span><span class="pmeta-key">WC</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">9,800</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="prop-card"
+        data-status="For Rent" data-type="Villa"
+        data-price="32000" data-beds="5" data-baths="5"
+        data-sqft="5500" data-city="Scottsdale">
+        <div class="prop-img-wrap">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80" alt="Scottsdale Villa" loading="lazy" />
+          <span class="prop-badge badge-rent">For Rent</span>
+          <div class="prop-img-actions">
+            <button class="img-action-btn" onclick="toggleFav(this,event)">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="photo-count">
+            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            26 photos
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price">$32,000 <span>/month</span></div>
+          <div class="prop-title">Desert Modern Villa with Golf Course Views</div>
+          <div class="prop-loc">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Paradise Valley, Scottsdale
+          </div>
+          <p class="prop-description">Stunning desert-modern villa set against the McDowell Mountains. Negative-edge pool, outdoor kitchen, fire pit terraces, and breathtaking golf course and mountain views.</p>
+          <div class="prop-meta">
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="pmeta-val">5</span><span class="pmeta-key">Beds</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="pmeta-val">5</span><span class="pmeta-key">Baths</span>
+            </div>
+            <div class="pmeta">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="pmeta-val">5,500</span><span class="pmeta-key">Sq Ft</span>
+            </div>
+          </div>
+          <div class="list-view-cta">
+            <a href="property-detail.html" class="btn-view-details">View Details</a>
+            <a href="contact.html" class="btn-contact-agent">Contact Agent</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /prop-grid -->
+
+    <!-- No Results -->
+    <div class="no-results" id="noResults">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <h3>No properties match your filters</h3>
+      <p>Try adjusting your search criteria or <button onclick="clearAllFilters()" style="background:none;border:none;color:var(--gold);font-weight:600;cursor:pointer;font-size:inherit;">clear all filters</button> to see all listings.</p>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination">
+      <button class="pag-btn">
+        <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="pag-btn active">1</button>
+      <button class="pag-btn">2</button>
+      <button class="pag-btn">3</button>
+      <span class="pag-dots">…</span>
+      <button class="pag-btn">48</button>
+      <button class="pag-btn">
+        <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-bottom">
+    <p>© 2024 Prestige Estates. All rights reserved.</p>
+    <ul class="footer-bottom-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="index.html">Back to Home</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // ── State ──
+  let activeStatus = '';
+  let activeType   = '';
+  let activeBeds   = 0;
+  let activeBaths  = 0;
+  let currentView  = 'grid';
+
+  // ── Sidebar filter handlers ──
+  function setStatus(el, val) {
+    document.querySelectorAll('.stab-pill').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    activeStatus = val;
+    applyFilters();
+  }
+
+  function toggleType(el, val) {
+    document.querySelectorAll('.type-chip').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    activeType = val;
+    applyFilters();
+  }
+
+  function setBed(el, val) {
+    document.querySelectorAll('.bed-pills:nth-of-type(1) .bed-pill').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    activeBeds = val;
+    applyFilters();
+  }
+
+  function setBath(el, val) {
+    // target second set
+    const sets = document.querySelectorAll('.bed-pills');
+    if (sets[1]) sets[1].querySelectorAll('.bed-pill').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    activeBaths = val;
+    applyFilters();
+  }
+
+  // Bed/bath pickers by section
+  document.querySelectorAll('.filter-section').forEach(section => {
+    const pills = section.querySelectorAll('.bed-pill');
+    if (!pills.length) return;
+    const title = section.querySelector('.filter-title')?.textContent?.trim() || '';
+    pills.forEach(pill => {
+      pill.addEventListener('click', function() {
+        pills.forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        const val = parseInt(this.textContent) || 0;
+        if (title.includes('Bed')) activeBeds = val;
+        if (title.includes('Bath')) activeBaths = val;
+        applyFilters();
+      });
+    });
+  });
+
+  // ── Main filter function ──
+  function applyFilters() {
+    const search   = (document.getElementById('searchInput')?.value || '').toLowerCase();
+    const minP     = parseFloat(document.getElementById('minPrice')?.value) || 0;
+    const maxP     = parseFloat(document.getElementById('maxPrice')?.value) || Infinity;
+    const minSqft  = parseFloat(document.getElementById('minSqft')?.value) || 0;
+    const maxSqft  = parseFloat(document.getElementById('maxSqft')?.value) || Infinity;
+
+    const cards = document.querySelectorAll('.prop-card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const status = card.dataset.status || '';
+      const type   = card.dataset.type   || '';
+      const price  = parseFloat(card.dataset.price) || 0;
+      const beds   = parseInt(card.dataset.beds)    || 0;
+      const baths  = parseInt(card.dataset.baths)   || 0;
+      const sqft   = parseInt(card.dataset.sqft)    || 0;
+      const city   = (card.dataset.city || '').toLowerCase();
+      const title  = (card.querySelector('.prop-title')?.textContent || '').toLowerCase();
+
+      const matchStatus = !activeStatus || status === activeStatus;
+      const matchType   = !activeType   || type === activeType;
+      const matchBeds   = activeBeds === 0 || beds >= activeBeds;
+      const matchBaths  = activeBaths === 0 || baths >= activeBaths;
+      const matchPrice  = price >= minP && price <= maxP;
+      const matchSqft   = sqft >= minSqft && sqft <= maxSqft;
+      const matchSearch = !search || city.includes(search) || title.includes(search);
+
+      const show = matchStatus && matchType && matchBeds && matchBaths && matchPrice && matchSqft && matchSearch;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    document.getElementById('resultCount').textContent = visible;
+    document.getElementById('noResults').classList.toggle('visible', visible === 0);
+    document.getElementById('pagination').style.display = visible === 0 ? 'none' : 'flex';
+
+    updateActiveFilterTags();
+  }
+
+  // ── Active filter tags ──
+  function updateActiveFilterTags() {
+    const wrap = document.getElementById('activeFilters');
+    wrap.innerHTML = '';
+    const add = (label, clearFn) => {
+      const tag = document.createElement('div');
+      tag.className = 'af-tag';
+      tag.innerHTML = `${label} <button onclick="${clearFn}">✕</button>`;
+      wrap.appendChild(tag);
+    };
+    if (activeStatus) add(activeStatus, "setStatus(document.querySelector('.stab-pill.active'),''); document.querySelector('.stab-pill').classList.add('active'); activeStatus=''; applyFilters()");
+    if (activeType)   add(activeType,   "toggleType(document.querySelector('.type-chip'), '')");
+    if (activeBeds)   add(`${activeBeds}+ Beds`, "activeBeds=0; document.querySelector('.filter-section:nth-child(5) .bed-pill').classList.add('active'); applyFilters()");
+    if (activeBaths)  add(`${activeBaths}+ Baths`, "activeBaths=0; applyFilters()");
+    const search = document.getElementById('searchInput')?.value;
+    if (search) add(`"${search}"`, "document.getElementById('searchInput').value=''; applyFilters()");
+  }
+
+  // ── Clear all ──
+  function clearAllFilters() {
+    activeStatus = ''; activeType = ''; activeBeds = 0; activeBaths = 0;
+    document.getElementById('searchInput').value = '';
+    document.getElementById('minPrice').value = '';
+    document.getElementById('maxPrice').value = '';
+    document.getElementById('minSqft').value = '';
+    document.getElementById('maxSqft').value = '';
+    document.querySelectorAll('.stab-pill').forEach((b,i) => b.classList.toggle('active', i===0));
+    document.querySelectorAll('.type-chip').forEach((b,i) => b.classList.toggle('active', i===0));
+    document.querySelectorAll('.bed-pill').forEach((b,i) => { if(i===0||i===6) b.classList.add('active'); else b.classList.remove('active'); });
+    applyFilters();
+  }
+
+  // ── Range slider ──
+  function syncRange(which) {
+    const minR = document.getElementById('priceMin');
+    const maxR = document.getElementById('priceMax');
+    if (parseInt(minR.value) > parseInt(maxR.value)) {
+      if (which === 'min') minR.value = maxR.value;
+      else maxR.value = minR.value;
+    }
+    const pct1 = (minR.value / 10000000) * 100;
+    const pct2 = (maxR.value / 10000000) * 100;
+    document.getElementById('rangeTrack').style.left  = pct1 + '%';
+    document.getElementById('rangeTrack').style.right = (100 - pct2) + '%';
+    document.getElementById('minPrice').value = minR.value;
+    document.getElementById('maxPrice').value = maxR.value;
+    applyFilters();
+  }
+
+  // ── View toggle ──
+  function setView(v) {
+    currentView = v;
+    const grid = document.getElementById('propGrid');
+    grid.classList.toggle('list-view', v === 'list');
+    document.getElementById('gridBtn').classList.toggle('active', v === 'grid');
+    document.getElementById('listBtn').classList.toggle('active', v === 'list');
+  }
+
+  // ── Favourite ──
+  function toggleFav(btn, e) {
+    e.stopPropagation();
+    btn.classList.toggle('faved');
+  }
+
+  // ── Mobile sidebar ──
+  function toggleMobSidebar() {
+    const sb = document.getElementById('sidebar');
+    if (sb.style.display === 'block') {
+      sb.style.display = '';
+    } else {
+      sb.style.cssText = 'display:block; position:fixed; top:68px; left:0; right:0; bottom:0; z-index:150; height:calc(100vh - 68px); width:100%;';
+    }
+  }
+
+  // ── Filter title collapsible ──
+  document.querySelectorAll('.filter-title').forEach(title => {
+    title.addEventListener('click', () => {
+      const section = title.closest('.filter-section');
+      const content = [...section.children].filter(c => c !== title);
+      title.classList.toggle('collapsed');
+      content.forEach(c => c.style.display = title.classList.contains('collapsed') ? 'none' : '');
+    });
+  });
+
+  // ── Card click → detail ──
+  document.querySelectorAll('.prop-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      window.location.href = 'property-detail.html';
+    });
+  });
+
+  // ── Search on Enter ──
+  document.getElementById('searchInput')?.addEventListener('keypress', e => {
+    if (e.key === 'Enter') applyFilters();
+  });
+
+  // Init
+  applyFilters();
+</script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oceanview Luxury Villa — Prestige Estates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#0A1628; --navy2:#112240; --ivory:#F8F4EE; --ivory2:#EDE8DF; --ivory3:#E2DDD4;
+      --gold:#C9A84C; --gold2:#E8C96A; --sage:#8FA88E; --charcoal:#2D3748; --text:#4A5568;
+      --muted:#718096; --white:#FFFFFF; --green:#38A169;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--charcoal);overflow-x:hidden}
+
+    /* NAVBAR */
+    nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:var(--navy);box-shadow:0 2px 20px rgba(0,0,0,.22)}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .nav-logo-icon{width:34px;height:34px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-icon svg{width:18px;height:18px;fill:var(--navy)}
+    .nav-logo-text{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;color:var(--white)}
+    .nav-logo-text span{color:var(--gold)}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-cta{display:flex;gap:10px;align-items:center}
+    .btn-ghost-sm{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--white);text-decoration:none;padding:8px 18px;border:1.5px solid rgba(255,255,255,.3);border-radius:4px;transition:border-color .2s,color .2s}
+    .btn-ghost-sm:hover{border-color:var(--gold);color:var(--gold)}
+    .btn-gold-sm{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:var(--gold);text-decoration:none;padding:8px 20px;border-radius:4px;transition:background .2s}
+    .btn-gold-sm:hover{background:var(--gold2)}
+
+    /* GALLERY HERO */
+    .gallery-hero{margin-top:68px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:380px 180px;gap:4px;background:var(--navy);cursor:pointer}
+    .gh-main{grid-row:1/3;position:relative;overflow:hidden}
+    .gh-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .gallery-hero:hover .gh-main img{transform:scale(1.03)}
+    .gh-thumb{position:relative;overflow:hidden}
+    .gh-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+    .gh-thumb:hover img{transform:scale(1.06);filter:brightness(1.08)}
+    .gh-thumb.last::after{content:attr(data-more);position:absolute;inset:0;background:rgba(10,22,40,.62);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);backdrop-filter:blur(2px)}
+    .gallery-btn{position:absolute;bottom:18px;right:18px;background:rgba(10,22,40,.75);color:var(--white);border:1.5px solid rgba(255,255,255,.25);border-radius:6px;padding:9px 18px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+    .gallery-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+    .gallery-btn svg{width:15px;height:15px;stroke:currentColor;fill:none}
+
+    /* BREADCRUMB */
+    .detail-breadcrumb{background:var(--white);border-bottom:1px solid var(--ivory2);padding:14px 56px}
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--muted);max-width:1320px;margin:0 auto}
+    .breadcrumb a{color:var(--muted);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--gold)}
+    .breadcrumb svg{width:10px;height:10px;stroke:var(--ivory3);fill:none}
+    .breadcrumb span{color:var(--charcoal);font-weight:500}
+
+    /* PAGE BODY */
+    .detail-body{max-width:1320px;margin:0 auto;padding:0 40px 80px;display:grid;grid-template-columns:1fr 380px;gap:52px;align-items:start}
+    .detail-main{min-width:0}
+
+    /* TITLE BLOCK */
+    .detail-title-block{padding:36px 0 28px;border-bottom:1px solid var(--ivory2)}
+    .detail-status-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .badge-for-sale{background:var(--gold);color:var(--navy);font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:4px}
+    .badge-featured{background:var(--navy);color:var(--gold);font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:4px}
+    .badge-verified{display:flex;align-items:center;gap:5px;background:rgba(56,161,105,.1);color:var(--green);font-size:.67rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:4px}
+    .badge-verified svg{width:12px;height:12px;stroke:var(--green);fill:none}
+    .detail-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.18;color:var(--navy);margin-bottom:12px}
+    .detail-address{display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--text);margin-bottom:18px}
+    .detail-address svg{width:15px;height:15px;stroke:var(--gold);fill:none}
+
+    /* KEY FACTS */
+    .detail-key-facts{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--ivory2);border-radius:10px;overflow:hidden;background:var(--white)}
+    .kfact{flex:1;min-width:100px;padding:18px 20px;border-right:1px solid var(--ivory2);text-align:center}
+    .kfact:last-child{border-right:none}
+    .kfact-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none}
+    .kfact-val{font-size:1.18rem;font-weight:700;color:var(--navy);margin:6px 0 3px}
+    .kfact-key{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+    /* ACTIONS */
+    .detail-actions{display:flex;gap:10px;padding:18px 0;flex-wrap:wrap}
+    .action-btn{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:10px 18px;border-radius:6px;border:1.5px solid var(--ivory3);color:var(--charcoal);background:var(--white);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+    .action-btn svg{width:15px;height:15px;stroke:currentColor;fill:none}
+    .action-btn:hover{border-color:var(--navy);color:var(--navy)}
+    .action-btn.faved{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.06)}
+
+    /* TABS */
+    .detail-tabs{display:flex;gap:0;border-bottom:2px solid var(--ivory2);margin-bottom:36px}
+    .dtab{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;color:var(--muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s}
+    .dtab.active{color:var(--navy);border-bottom-color:var(--gold)}
+    .dtab:hover:not(.active){color:var(--charcoal)}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+
+    /* SHARED SECTION LABELS */
+    .section-label-sm{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .section-heading{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--navy);margin-bottom:16px}
+    .detail-description{font-size:.94rem;line-height:1.82;color:var(--text);margin-bottom:32px}
+    .detail-description p+p{margin-top:14px}
+
+    /* HIGHLIGHTS */
+    .highlights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+    .highlight-card{background:var(--white);border-radius:10px;padding:20px 18px;border:1px solid var(--ivory2);transition:border-color .2s,box-shadow .2s}
+    .highlight-card:hover{border-color:var(--gold);box-shadow:0 4px 20px rgba(201,168,76,.08)}
+    .highlight-icon{width:38px;height:38px;border-radius:8px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .highlight-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none}
+    .highlight-title{font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .highlight-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+    /* DETAILS TABLE */
+    .details-table{background:var(--white);border-radius:12px;border:1px solid var(--ivory2);overflow:hidden;margin-bottom:28px}
+    .dt-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ivory2)}
+    .dt-row:last-child{border-bottom:none}
+    .dt-cell{padding:14px 20px;display:flex;align-items:center;gap:10px;border-right:1px solid var(--ivory2)}
+    .dt-cell:last-child{border-right:none}
+    .dt-cell-label{font-size:.76rem;color:var(--muted);font-weight:500;flex:1}
+    .dt-cell-value{font-size:.88rem;color:var(--navy);font-weight:600}
+
+    /* AMENITIES */
+    .amenities-section{margin-bottom:36px}
+    .amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .amenity-item{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--text);padding:10px 14px;border-radius:7px;background:var(--white);border:1px solid var(--ivory2)}
+    .amenity-item svg{width:16px;height:16px;stroke:var(--green);fill:none;flex-shrink:0}
+
+    /* MAP */
+    .map-embed{border-radius:12px;overflow:hidden;border:1px solid var(--ivory2);margin-bottom:24px;background:var(--ivory2);height:380px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;position:relative}
+    .map-embed-placeholder{text-align:center;position:relative;z-index:1}
+    .map-embed-placeholder svg{width:52px;height:52px;stroke:var(--gold);fill:none;margin-bottom:12px}
+    .map-embed-placeholder h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:6px}
+    .map-embed-placeholder p{font-size:.85rem;color:var(--muted)}
+    .map-pin-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--navy);color:var(--white);padding:8px 16px;border-radius:6px;font-size:.78rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px}
+    .map-pin-label::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-bottom:none;border-top-color:var(--navy)}
+    .map-pin-label svg{width:13px;height:13px;stroke:var(--gold);fill:none}
+    .nearby-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .nearby-card{background:var(--white);border-radius:8px;padding:14px 16px;border:1px solid var(--ivory2);display:flex;align-items:center;gap:14px}
+    .nearby-icon{width:36px;height:36px;border-radius:7px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .nearby-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none}
+    .nearby-name{font-size:.85rem;font-weight:600;color:var(--navy)}
+    .nearby-dist{font-size:.75rem;color:var(--muted);margin-top:2px}
+
+    /* FINANCIALS */
+    .finance-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:28px}
+    .finance-card{background:var(--white);border-radius:12px;padding:24px;border:1px solid var(--ivory2)}
+    .finance-card h4{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .finance-card .fc-value{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .finance-card .fc-sub{font-size:.78rem;color:var(--muted)}
+    .finance-card.hl-green{border-color:rgba(56,161,105,.25);background:rgba(56,161,105,.03)}
+    .finance-card.hl-green .fc-value{color:var(--green)}
+    .mortgage-calc{background:var(--white);border-radius:14px;border:1px solid var(--ivory2);padding:32px;margin-bottom:28px}
+    .calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:24px 0}
+    .calc-field label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .calc-field input,.calc-field select{width:100%;border:1.5px solid var(--ivory3);border-radius:7px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--charcoal);outline:none;transition:border-color .2s;background:var(--ivory)}
+    .calc-field input:focus,.calc-field select:focus{border-color:var(--gold);background:var(--white)}
+    .calc-result{background:var(--navy);border-radius:10px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .calc-result-label{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px}
+    .calc-result-val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold)}
+    .calc-result-sub{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:4px}
+    .calc-btn{background:var(--gold);color:var(--navy);border:none;border-radius:7px;padding:13px 28px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+    .calc-btn:hover{background:var(--gold2)}
+
+    /* VIRTUAL TOUR */
+    .vtour-frame{background:var(--navy2);border-radius:14px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;margin-bottom:24px;position:relative;overflow:hidden}
+    .vtour-frame::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=60') center/cover;opacity:.25}
+    .vtour-play{position:relative;width:80px;height:80px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 20px rgba(201,168,76,.15);transition:transform .2s,box-shadow .2s}
+    .vtour-play:hover{transform:scale(1.08);box-shadow:0 0 0 28px rgba(201,168,76,.1)}
+    .vtour-play svg{width:28px;height:28px;fill:var(--navy);margin-left:4px}
+    .vtour-label{position:relative;text-align:center}
+    .vtour-label h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:8px}
+    .vtour-label p{font-size:.88rem;color:rgba(255,255,255,.6)}
+    .tour-rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .tour-room{border-radius:8px;overflow:hidden;cursor:pointer;position:relative}
+    .tour-room img{width:100%;height:100px;object-fit:cover;transition:transform .4s,filter .3s}
+    .tour-room:hover img{transform:scale(1.06);filter:brightness(1.1)}
+    .tour-room-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(10,22,40,.85),transparent);color:var(--white);font-size:.72rem;font-weight:600;padding:20px 10px 8px}
+
+    /* SIDEBAR */
+    .detail-sidebar{position:sticky;top:84px}
+    .price-card{background:var(--white);border-radius:14px;border:1px solid var(--ivory2);box-shadow:0 4px 24px rgba(10,22,40,.08);overflow:hidden;margin-bottom:16px}
+    .price-card-header{background:var(--navy);padding:24px 28px}
+    .price-main{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1}
+    .price-main span{font-family:'Inter',sans-serif;font-size:.9rem;color:rgba(255,255,255,.5);font-weight:400}
+    .price-psf{font-size:.8rem;color:rgba(255,255,255,.45);margin-top:8px}
+    .price-change{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:.75rem;font-weight:600;color:var(--green);background:rgba(56,161,105,.12);padding:4px 10px;border-radius:4px}
+    .price-change svg{width:12px;height:12px;stroke:var(--green);fill:none}
+    .price-card-body{padding:24px 28px}
+    .cta-primary{display:block;width:100%;text-align:center;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:15px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .15s;margin-bottom:10px;text-decoration:none}
+    .cta-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+    .cta-secondary{display:block;width:100%;text-align:center;background:transparent;color:var(--navy);border:2px solid var(--navy);border-radius:8px;padding:13px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s;margin-bottom:10px;text-decoration:none}
+    .cta-secondary:hover{background:var(--navy);color:var(--white)}
+    .cta-phone{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;color:var(--text);margin-top:10px}
+    .cta-phone svg{width:15px;height:15px;stroke:var(--gold);fill:none}
+    .cta-phone a{color:var(--navy);font-weight:700;text-decoration:none}
+    .price-divider{border:none;border-top:1px solid var(--ivory2);margin:20px 0}
+    .schedule-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+    .schedule-date{background:var(--ivory);border-radius:7px;padding:10px;text-align:center;cursor:pointer;border:1.5px solid var(--ivory2);transition:border-color .2s,background .2s}
+    .schedule-date:hover,.schedule-date.active{border-color:var(--gold);background:rgba(201,168,76,.06)}
+    .schedule-date .sd-day{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .schedule-date .sd-num{font-size:1.1rem;font-weight:700;color:var(--navy)}
+    .schedule-date.active .sd-num{color:var(--gold)}
+    .time-slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .time-slot{font-size:.76rem;font-weight:600;padding:7px 12px;border-radius:5px;border:1.5px solid var(--ivory2);color:var(--text);cursor:pointer;background:var(--ivory);transition:all .2s}
+    .time-slot:hover,.time-slot.active{border-color:var(--gold);color:var(--navy);background:rgba(201,168,76,.08)}
+
+    /* AGENT CARD */
+    .agent-card{background:var(--white);border-radius:14px;border:1px solid var(--ivory2);padding:24px 28px;margin-bottom:16px}
+    .agent-header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .agent-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+    .agent-info-name{font-size:1rem;font-weight:700;color:var(--navy)}
+    .agent-info-title{font-size:.78rem;color:var(--muted);margin-top:2px}
+    .agent-rating{display:flex;align-items:center;gap:6px;margin-top:6px}
+    .stars-small{color:var(--gold);font-size:.72rem;letter-spacing:1px}
+    .agent-rating-text{font-size:.72rem;color:var(--muted)}
+    .agent-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ivory2);border-radius:8px;overflow:hidden;margin-bottom:16px}
+    .astat{padding:12px 10px;text-align:center;border-right:1px solid var(--ivory2)}
+    .astat:last-child{border-right:none}
+    .astat-val{font-size:1rem;font-weight:700;color:var(--navy)}
+    .astat-key{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+    .agent-contact-btns{display:flex;gap:8px}
+    .agent-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.76rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:10px;border-radius:6px;cursor:pointer;border:1.5px solid var(--ivory3);color:var(--charcoal);background:none;text-decoration:none;transition:all .2s}
+    .agent-btn svg{width:14px;height:14px;stroke:currentColor;fill:none}
+    .agent-btn:hover{border-color:var(--navy);color:var(--navy)}
+    .agent-btn.primary{background:var(--navy);color:var(--white);border-color:var(--navy)}
+    .agent-btn.primary:hover{background:var(--navy2)}
+    .safety-notice{background:rgba(56,161,105,.06);border:1px solid rgba(56,161,105,.2);border-radius:8px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;font-size:.76rem;color:var(--text);line-height:1.5}
+    .safety-notice svg{width:16px;height:16px;stroke:var(--green);fill:none;flex-shrink:0;margin-top:1px}
+
+    /* SIMILAR */
+    .similar-section{max-width:1320px;margin:0 auto;padding:0 40px 80px}
+    .similar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .sim-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(10,22,40,.06);transition:box-shadow .3s,transform .25s;cursor:pointer}
+    .sim-card:hover{box-shadow:0 10px 36px rgba(10,22,40,.13);transform:translateY(-4px)}
+    .sim-img{height:200px;overflow:hidden;position:relative}
+    .sim-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .sim-card:hover .sim-img img{transform:scale(1.05)}
+    .sim-badge{position:absolute;bottom:12px;left:12px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;background:var(--gold);color:var(--navy)}
+    .sim-body{padding:18px 20px}
+    .sim-price{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .sim-title{font-size:.88rem;font-weight:600;color:var(--charcoal);margin-bottom:6px}
+    .sim-loc{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:14px}
+    .sim-loc svg{width:11px;height:11px;stroke:var(--gold);fill:none}
+    .sim-meta{display:flex;gap:14px;font-size:.78rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--ivory2)}
+    .sim-meta span{display:flex;align-items:center;gap:4px}
+    .sim-meta svg{width:13px;height:13px;stroke:var(--gold);fill:none}
+
+    /* LIGHTBOX */
+    .lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(6,14,26,.96);backdrop-filter:blur(8px);flex-direction:column;align-items:center;justify-content:center}
+    .lightbox.open{display:flex}
+    .lb-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.1);border:none;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;color:var(--white)}
+    .lb-close:hover{background:rgba(255,255,255,.2)}
+    .lb-close svg{width:20px;height:20px;stroke:currentColor;fill:none}
+    .lb-counter{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:.82rem;color:rgba(255,255,255,.5);font-weight:500}
+    .lb-img-wrap{max-width:1100px;width:100%;padding:60px 60px 20px}
+    .lb-img-wrap img{width:100%;max-height:70vh;object-fit:contain;border-radius:8px}
+    .lb-caption{text-align:center;color:rgba(255,255,255,.5);font-size:.82rem;margin-top:12px}
+    .lb-controls{display:flex;gap:12px;margin-top:16px}
+    .lb-arrow{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s}
+    .lb-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+    .lb-arrow svg{width:20px;height:20px;stroke:currentColor;fill:none}
+    .lb-thumbs{display:flex;gap:8px;padding:0 60px;overflow-x:auto;max-width:1100px;width:100%;scrollbar-width:none}
+    .lb-thumbs::-webkit-scrollbar{display:none}
+    .lb-thumb{width:80px;height:54px;border-radius:5px;overflow:hidden;border:2px solid transparent;flex-shrink:0;cursor:pointer;transition:border-color .2s}
+    .lb-thumb.active{border-color:var(--gold)}
+    .lb-thumb img{width:100%;height:100%;object-fit:cover}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--white);padding:13px 24px;border-radius:8px;font-size:.85rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;z-index:500;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast svg{width:16px;height:16px;stroke:var(--gold);fill:none}
+
+    /* FOOTER */
+    footer{background:#060E1A;padding:36px 40px 24px}
+    .footer-bottom{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .footer-bottom p{font-size:.8rem;color:rgba(255,255,255,.35)}
+    .footer-bottom-links{display:flex;gap:20px;list-style:none}
+    .footer-bottom-links a{font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s}
+    .footer-bottom-links a:hover{color:var(--gold)}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){.detail-body{grid-template-columns:1fr 340px;gap:36px}.highlights-grid{grid-template-columns:repeat(2,1fr)}.similar-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:860px){.detail-body{grid-template-columns:1fr;padding:0 20px 60px}.detail-sidebar{position:static}.gallery-hero{grid-template-columns:1fr;grid-template-rows:260px}.gallery-hero .gh-main{grid-row:1}.gh-thumb{display:none}nav{padding:0 20px}.nav-links{display:none}.detail-breadcrumb{padding:12px 20px}.similar-section{padding:0 20px 60px}.similar-grid{grid-template-columns:1fr}.amenities-grid{grid-template-columns:repeat(2,1fr)}.highlights-grid{grid-template-columns:1fr}.tour-rooms{grid-template-columns:repeat(2,1fr)}.finance-grid{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+    <span class="nav-logo-text">Prestige<span>Estates</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="agents.html">Agents</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="listings.html" class="btn-ghost-sm">Back to Listings</a>
+    <a href="contact.html" class="btn-gold-sm">List Property</a>
+  </div>
+</nav>
+
+<!-- GALLERY HERO -->
+<div class="gallery-hero" id="galleryHero">
+  <div class="gh-main">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=85" alt="Villa exterior" />
+    <button class="gallery-btn" onclick="openLightbox(0)">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      View All 24 Photos
+    </button>
+  </div>
+  <div class="gh-thumb" onclick="openLightbox(1)"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80" alt="Living room"/></div>
+  <div class="gh-thumb" onclick="openLightbox(2)"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Kitchen"/></div>
+  <div class="gh-thumb" onclick="openLightbox(3)"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80" alt="Pool"/></div>
+  <div class="gh-thumb last" data-more="+20 more" onclick="openLightbox(4)"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Suite"/></div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="detail-breadcrumb">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    <a href="listings.html">Properties</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    <span>Oceanview Luxury Villa — Malibu</span>
+  </div>
+</div>
+
+<!-- MAIN BODY -->
+<div class="detail-body">
+  <div class="detail-main">
+
+    <!-- Title -->
+    <div class="detail-title-block">
+      <div class="detail-status-row">
+        <span class="badge-for-sale">For Sale</span>
+        <span class="badge-featured">&#9733; Featured</span>
+        <span class="badge-verified">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Verified Listing
+        </span>
+      </div>
+      <h1 class="detail-title">Oceanview Luxury Villa with Private Infinity Pool</h1>
+      <div class="detail-address">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        24 Pacific Coast Highway, Malibu, California 90265
+      </div>
+      <div class="detail-key-facts">
+        <div class="kfact">
+          <div class="kfact-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="kfact-val">5</div><div class="kfact-key">Bedrooms</div>
+        </div>
+        <div class="kfact">
+          <div class="kfact-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg></div>
+          <div class="kfact-val">4</div><div class="kfact-key">Bathrooms</div>
+        </div>
+        <div class="kfact">
+          <div class="kfact-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <div class="kfact-val">4,200</div><div class="kfact-key">Sq Ft</div>
+        </div>
+        <div class="kfact">
+          <div class="kfact-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+          <div class="kfact-val">0.4</div><div class="kfact-key">Acres</div>
+        </div>
+        <div class="kfact">
+          <div class="kfact-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+          <div class="kfact-val">3</div><div class="kfact-key">Car Garage</div>
+        </div>
+        <div class="kfact">
+          <div class="kfact-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></div>
+          <div class="kfact-val">2002</div><div class="kfact-key">Year Built</div>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="action-btn" onclick="toggleFavourite(this)">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Save Property
+        </button>
+        <button class="action-btn" onclick="shareProperty()">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+        <button class="action-btn" onclick="showToast('PDF brochure downloading...')">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Brochure
+        </button>
+        <button class="action-btn" onclick="showToast('Added to comparison!')">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          Compare
+        </button>
+        <button class="action-btn" onclick="openLightbox(0)">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.361a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+          3D Tour
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="detail-tabs">
+      <button class="dtab active" onclick="switchTab(this,'overview')">Overview</button>
+      <button class="dtab" onclick="switchTab(this,'details')">Details &amp; Features</button>
+      <button class="dtab" onclick="switchTab(this,'map')">Location &amp; Map</button>
+      <button class="dtab" onclick="switchTab(this,'financial')">Financials</button>
+      <button class="dtab" onclick="switchTab(this,'tour')">Virtual Tour</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="section-label-sm">About This Property</div>
+      <div class="section-heading">A Masterpiece of Coastal Living</div>
+      <div class="detail-description">
+        <p>Perched dramatically on the Malibu cliffside with uninterrupted Pacific Ocean views, this five-bedroom villa represents the pinnacle of California luxury living. From every principal room, floor-to-ceiling glass frames the horizon in a living panorama that changes with the light throughout the day.</p>
+        <p>Redesigned and extended in 2019 by renowned architect James Howell, the property seamlessly blends natural materials — limestone, reclaimed timber, and brushed bronze — with the bold openness of contemporary design. The great room flows without interruption to a vast wraparound terrace, where an infinity-edge pool appears to dissolve into the ocean below.</p>
+        <p>The chef's kitchen is outfitted with Sub-Zero and Wolf appliances, dual islands in honed Calacatta marble, and a butler's pantry concealed behind walnut cabinetry. The primary suite occupies the entire upper wing, with a private terrace, sitting room, dual dressing rooms, and a spa bathroom with an ocean-facing soaking tub.</p>
+        <p>Additional amenities include a private cinema, temperature-controlled wine cellar for 1,200 bottles, a professional gym, and a three-car garage with electric vehicle chargers. Delivered fully furnished and move-in ready.</p>
+      </div>
+      <div class="section-label-sm">Why This Property</div>
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div class="highlight-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M1 6l11 6 11-6M1 12l11 6 11-6"/></svg></div>
+          <div class="highlight-title">Direct Ocean Frontage</div>
+          <div class="highlight-desc">One of only eleven privately-owned parcels with direct coastal access on this stretch of PCH.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="highlight-title">Private &amp; Gated</div>
+          <div class="highlight-desc">Full smart-security system, biometric access, and 24/7 monitoring with private gate entry.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="highlight-title">Smart Home Throughout</div>
+          <div class="highlight-desc">Crestron automation controls lighting, HVAC, security, AV, and irrigation from a single app.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <div class="highlight-title">Turnkey, Fully Furnished</div>
+          <div class="highlight-desc">Delivered fully furnished with curated artwork and accessories — ready for immediate occupancy.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="highlight-title">Architect Redesigned 2019</div>
+          <div class="highlight-desc">Fully reimagined by award-winning architect James Howell with all-new systems and finishes.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></div>
+          <div class="highlight-title">Solar + Battery Backup</div>
+          <div class="highlight-desc">180-panel solar array with Tesla Powerwall batteries. Near net-zero energy costs year-round.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="tab-panel" id="tab-details">
+      <div class="section-label-sm">Full Property Details</div>
+      <div class="section-heading">Specifications</div>
+      <div class="details-table">
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">Property Type</span><span class="dt-cell-value">Luxury Villa</span></div><div class="dt-cell"><span class="dt-cell-label">Status</span><span class="dt-cell-value">For Sale</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">Bedrooms</span><span class="dt-cell-value">5 Bedrooms</span></div><div class="dt-cell"><span class="dt-cell-label">Bathrooms</span><span class="dt-cell-value">4 Full, 2 Half</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">Living Area</span><span class="dt-cell-value">4,200 sq ft</span></div><div class="dt-cell"><span class="dt-cell-label">Lot Size</span><span class="dt-cell-value">0.4 Acres (17,424 sq ft)</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">Year Built</span><span class="dt-cell-value">2002 (Remodelled 2019)</span></div><div class="dt-cell"><span class="dt-cell-label">Parking</span><span class="dt-cell-value">3-Car Attached Garage + 4 Surface</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">Heating</span><span class="dt-cell-value">Radiant Floor + Forced Air</span></div><div class="dt-cell"><span class="dt-cell-label">Cooling</span><span class="dt-cell-value">Multi-Zone Central A/C</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">Pool</span><span class="dt-cell-value">Infinity-Edge, Heated Saltwater</span></div><div class="dt-cell"><span class="dt-cell-label">Spa</span><span class="dt-cell-value">Yes — Integrated Hot Tub</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">HOA Fees</span><span class="dt-cell-value">$850 / month</span></div><div class="dt-cell"><span class="dt-cell-label">Property Tax</span><span class="dt-cell-value">$28,400 / year (est.)</span></div></div>
+        <div class="dt-row"><div class="dt-cell"><span class="dt-cell-label">MLS #</span><span class="dt-cell-value">ML-24-088741</span></div><div class="dt-cell"><span class="dt-cell-label">Days on Market</span><span class="dt-cell-value">12 Days</span></div></div>
+      </div>
+      <div class="amenities-section">
+        <div class="section-label-sm">Included Amenities</div>
+        <div class="section-heading">Features &amp; Finishes</div>
+        <div class="amenities-grid">
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Infinity-Edge Pool &amp; Spa</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Private Home Cinema</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Professional Chef's Kitchen</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Wine Cellar (1,200 bottles)</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Home Gym &amp; Steam Room</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Crestron Smart Home System</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>3-Car Garage + EV Chargers</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>180-Panel Solar Array</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Outdoor Kitchen &amp; Pizza Oven</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Ocean-Facing Primary Suite</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Dual Calacatta Marble Islands</div>
+          <div class="amenity-item"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Private Beach Access Path</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="tab-panel" id="tab-map">
+      <div class="section-label-sm">Location</div>
+      <div class="section-heading">24 Pacific Coast Highway, Malibu</div>
+      <div class="map-embed">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#d4e6c3,#c8d8a8 25%,#b8c896 50%,#a8b880 75%,#98a870);opacity:.5"></div>
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0,rgba(255,255,255,.08) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0,rgba(255,255,255,.08) 1px,transparent 1px,transparent 80px)"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,rgba(100,160,220,.55),transparent)"></div>
+        <div class="map-pin-label"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>24 PCH, Malibu CA</div>
+        <div class="map-embed-placeholder">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <h4>Interactive Map</h4>
+          <p>Malibu, California 90265<br/>34.0259 N, 118.7798 W</p>
+        </div>
+      </div>
+      <div class="section-label-sm" style="margin-bottom:10px">What's Nearby</div>
+      <div class="nearby-grid">
+        <div class="nearby-card"><div class="nearby-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div><div><div class="nearby-name">Malibu Country Mart</div><div class="nearby-dist">0.8 mi · 4 min drive</div></div></div>
+        <div class="nearby-card"><div class="nearby-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div><div><div class="nearby-name">Nobu Malibu</div><div class="nearby-dist">1.1 mi · 5 min drive</div></div></div>
+        <div class="nearby-card"><div class="nearby-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div><div><div class="nearby-name">Malibu Elementary School</div><div class="nearby-dist">1.4 mi · Rated 9/10</div></div></div>
+        <div class="nearby-card"><div class="nearby-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M1 6l11 6 11-6M1 12l11 6 11-6"/></svg></div><div><div class="nearby-name">Zuma Beach</div><div class="nearby-dist">Direct access · On property</div></div></div>
+        <div class="nearby-card"><div class="nearby-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg></div><div><div class="nearby-name">Malibu Pacific Hospital</div><div class="nearby-dist">3.2 mi · 8 min drive</div></div></div>
+        <div class="nearby-card"><div class="nearby-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><div><div class="nearby-name">Santa Monica Downtown</div><div class="nearby-dist">23 mi · 32 min drive</div></div></div>
+      </div>
+    </div>
+
+    <!-- FINANCIAL -->
+    <div class="tab-panel" id="tab-financial">
+      <div class="section-label-sm">Investment Overview</div>
+      <div class="section-heading">Financial Snapshot</div>
+      <div class="finance-grid">
+        <div class="finance-card"><h4>Asking Price</h4><div class="fc-value">$2,450,000</div><div class="fc-sub">$583 per sq ft</div></div>
+        <div class="finance-card hl-green"><h4>Estimated Market Value</h4><div class="fc-value">$2,510,000</div><div class="fc-sub">+2.4% vs asking — good value</div></div>
+        <div class="finance-card"><h4>Annual Property Tax</h4><div class="fc-value">$28,400</div><div class="fc-sub">$2,367 per month</div></div>
+        <div class="finance-card"><h4>HOA Fees</h4><div class="fc-value">$850</div><div class="fc-sub">Per month — includes security and landscaping</div></div>
+        <div class="finance-card"><h4>Rental Yield Estimate</h4><div class="fc-value">$32,000</div><div class="fc-sub">Per month potential rental income</div></div>
+        <div class="finance-card hl-green"><h4>5-Year Appreciation</h4><div class="fc-value">+38.4%</div><div class="fc-sub">Malibu PCH corridor average (2019–2024)</div></div>
+      </div>
+      <div class="mortgage-calc">
+        <div class="section-label-sm">Estimate Your Payments</div>
+        <div class="section-heading">Mortgage Calculator</div>
+        <div class="calc-grid">
+          <div class="calc-field"><label>Home Price ($)</label><input type="number" id="calcPrice" value="2450000" oninput="calcMortgage()"/></div>
+          <div class="calc-field"><label>Down Payment (%)</label><input type="number" id="calcDown" value="20" min="5" max="100" oninput="calcMortgage()"/></div>
+          <div class="calc-field"><label>Interest Rate (%)</label><input type="number" id="calcRate" value="6.8" step="0.1" oninput="calcMortgage()"/></div>
+          <div class="calc-field"><label>Loan Term</label><select id="calcTerm" onchange="calcMortgage()"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <div class="calc-result-label">Estimated Monthly Payment</div>
+            <div class="calc-result-val" id="calcResult">$12,834</div>
+            <div class="calc-result-sub" id="calcBreakdown">Principal + Interest on $1,960,000 loan at 6.8% for 30 yrs</div>
+          </div>
+          <button class="calc-btn" onclick="showToast('A mortgage advisor will reach out shortly!')">Talk to a Lender</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIRTUAL TOUR -->
+    <div class="tab-panel" id="tab-tour">
+      <div class="section-label-sm">Immersive Experience</div>
+      <div class="section-heading">Virtual Property Tour</div>
+      <div class="vtour-frame">
+        <div class="vtour-play" onclick="showToast('Virtual tour launching in full screen...')">
+          <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="vtour-label">
+          <h3>Launch 360° Virtual Tour</h3>
+          <p>Walk through every room with our immersive guided tour</p>
+        </div>
+      </div>
+      <div class="section-label-sm" style="margin-bottom:12px">Browse Room by Room</div>
+      <div class="tour-rooms">
+        <div class="tour-room" onclick="showToast('Opening Living Room tour...')"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=75" alt="Living Room"/><div class="tour-room-label">Living Room</div></div>
+        <div class="tour-room" onclick="showToast('Opening Kitchen tour...')"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75" alt="Kitchen"/><div class="tour-room-label">Kitchen</div></div>
+        <div class="tour-room" onclick="showToast('Opening Primary Suite tour...')"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=75" alt="Primary Suite"/><div class="tour-room-label">Primary Suite</div></div>
+        <div class="tour-room" onclick="showToast('Opening Pool and Terrace tour...')"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=75" alt="Pool"/><div class="tour-room-label">Pool &amp; Terrace</div></div>
+        <div class="tour-room" onclick="showToast('Opening Dining Room tour...')"><img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=400&q=75" alt="Dining"/><div class="tour-room-label">Dining Room</div></div>
+        <div class="tour-room" onclick="showToast('Opening Cinema tour...')"><img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=400&q=75" alt="Cinema"/><div class="tour-room-label">Home Cinema</div></div>
+        <div class="tour-room" onclick="showToast('Opening Gym tour...')"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=75" alt="Gym"/><div class="tour-room-label">Gym</div></div>
+        <div class="tour-room" onclick="showToast('Opening Garage tour...')"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75" alt="Garage"/><div class="tour-room-label">3-Car Garage</div></div>
+      </div>
+    </div>
+
+  </div><!-- /detail-main -->
+
+  <!-- SIDEBAR -->
+  <aside class="detail-sidebar">
+    <div class="price-card">
+      <div class="price-card-header">
+        <div class="price-main">$2,450,000 <span>USD</span></div>
+        <div class="price-psf">$583 per sq ft · 4,200 sq ft</div>
+        <div class="price-change">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          +4.1% in last 90 days
+        </div>
+      </div>
+      <div class="price-card-body">
+        <a href="contact.html" class="cta-primary">Schedule a Viewing</a>
+        <a href="contact.html" class="cta-secondary">Make an Offer</a>
+        <hr class="price-divider"/>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Select a viewing date</div>
+        <div class="schedule-row">
+          <div class="schedule-date active" onclick="selectDate(this)"><div class="sd-day">Sat</div><div class="sd-num">22</div></div>
+          <div class="schedule-date" onclick="selectDate(this)"><div class="sd-day">Sun</div><div class="sd-num">23</div></div>
+          <div class="schedule-date" onclick="selectDate(this)"><div class="sd-day">Mon</div><div class="sd-num">24</div></div>
+          <div class="schedule-date" onclick="selectDate(this)"><div class="sd-day">Tue</div><div class="sd-num">25</div></div>
+        </div>
+        <div class="time-slots">
+          <button class="time-slot active" onclick="selectTime(this)">10:00 AM</button>
+          <button class="time-slot" onclick="selectTime(this)">11:30 AM</button>
+          <button class="time-slot" onclick="selectTime(this)">2:00 PM</button>
+          <button class="time-slot" onclick="selectTime(this)">4:30 PM</button>
+        </div>
+        <button onclick="showToast('Viewing booked for Sat 22 at 10:00 AM!')" class="cta-primary" style="margin:0">Confirm Viewing</button>
+        <div class="cta-phone">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          or call <a href="tel:+13105550199">+1 (310) 555-0199</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-card">
+      <div class="agent-header">
+        <img class="agent-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="Jonathan Mercer"/>
+        <div>
+          <div class="agent-info-name">Jonathan Mercer</div>
+          <div class="agent-info-title">Senior Luxury Property Specialist</div>
+          <div class="agent-rating">
+            <span class="stars-small">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="agent-rating-text">4.9 · 142 reviews</span>
+          </div>
+        </div>
+      </div>
+      <div class="agent-stats">
+        <div class="astat"><div class="astat-val">$84M</div><div class="astat-key">Sold Volume</div></div>
+        <div class="astat"><div class="astat-val">218</div><div class="astat-key">Properties</div></div>
+        <div class="astat"><div class="astat-val">12 Yrs</div><div class="astat-key">Experience</div></div>
+      </div>
+      <div class="agent-contact-btns">
+        <a href="tel:+13105550199" class="agent-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+        <a href="contact.html" class="agent-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</a>
+        <a href="agents.html" class="agent-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+      </div>
+    </div>
+
+    <div class="safety-notice">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>This listing is <strong>verified</strong> by Prestige Estates. Never transfer funds or share personal documents without speaking to a verified agent first.</span>
+    </div>
+  </aside>
+</div>
+
+<!-- SIMILAR PROPERTIES -->
+<div class="similar-section">
+  <div class="section-label-sm">You May Also Like</div>
+  <div class="section-heading">Similar Properties</div>
+  <div class="similar-grid">
+    <div class="sim-card" onclick="window.location='property-detail.html'">
+      <div class="sim-img"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80" alt="Similar 1"/><span class="sim-badge">For Sale</span></div>
+      <div class="sim-body"><div class="sim-price">$3,750,000</div><div class="sim-title">Classic Shingle-Style Estate on 2 Acres</div><div class="sim-loc"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>East Hampton, New York</div><div class="sim-meta"><span><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>6 Beds</span><span><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16"/></svg>5 Baths</span><span><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>6,400 sq ft</span></div></div>
+    </div>
+    <div class="sim-card" onclick="window.location='property-detail.html'">
+      <div class="sim-img"><img src="https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=700&q=80" alt="Similar 2"/><span class="sim-badge">New</span></div>
+      <div class="sim-body"><div class="sim-price">$5,900,000</div><div class="sim-title">Contemporary Estate with Guest House</div><div class="sim-loc"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Beverly Hills, California</div><div class="sim-meta"><span><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>7 Beds</span><span><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16"/></svg>6 Baths</span><span><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>8,600 sq ft</span></div></div>
+    </div>
+    <div class="sim-card" onclick="window.location='property-detail.html'">
+      <div class="sim-img"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80" alt="Similar 3"/><span class="sim-badge" style="background:var(--sage);color:#fff">For Rent</span></div>
+      <div class="sim-body"><div class="sim-price">$32,000 <span style="font-family:Inter;font-size:.8rem;font-weight:400;color:var(--muted)">/month</span></div><div class="sim-title">Desert Modern Villa with Golf Views</div><div class="sim-loc"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Paradise Valley, Scottsdale</div><div class="sim-meta"><span><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>5 Beds</span><span><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16"/></svg>5 Baths</span><span><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>5,500 sq ft</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <div class="lb-counter" id="lbCounter">1 / 6</div>
+  <div class="lb-img-wrap"><img id="lbMainImg" src="" alt="Gallery"/><div class="lb-caption" id="lbCaption"></div></div>
+  <div class="lb-controls">
+    <button class="lb-arrow" onclick="lbNav(-1)"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="lb-arrow" onclick="lbNav(1)"><svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <p>2024 Prestige Estates. All rights reserved.</p>
+    <ul class="footer-bottom-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="listings.html">Back to Listings</a></li>
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+function switchTab(el,id){document.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById('tab-'+id).classList.add('active')}
+function toggleFavourite(btn){btn.classList.toggle('faved');showToast(btn.classList.contains('faved')?'Property saved to your favourites!':'Removed from favourites')}
+function shareProperty(){if(navigator.share){navigator.share({title:'Oceanview Luxury Villa',url:window.location.href})}else{navigator.clipboard&&navigator.clipboard.writeText(window.location.href);showToast('Link copied to clipboard!')}}
+function selectDate(el){document.querySelectorAll('.schedule-date').forEach(d=>d.classList.remove('active'));el.classList.add('active')}
+function selectTime(el){document.querySelectorAll('.time-slot').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+function calcMortgage(){const price=parseFloat(document.getElementById('calcPrice').value)||0;const down=parseFloat(document.getElementById('calcDown').value)/100||.2;const rate=parseFloat(document.getElementById('calcRate').value)/100/12||0;const term=parseInt(document.getElementById('calcTerm').value)*12;const principal=price*(1-down);let monthly;if(rate===0){monthly=principal/term}else{monthly=principal*(rate*Math.pow(1+rate,term))/(Math.pow(1+rate,term)-1)}document.getElementById('calcResult').textContent=monthly>0?'$'+Math.round(monthly).toLocaleString():'$-';const yrs=parseInt(document.getElementById('calcTerm').value);document.getElementById('calcBreakdown').textContent='Principal + Interest on $'+Math.round(principal).toLocaleString()+' loan at '+document.getElementById('calcRate').value+'% for '+yrs+' yrs'}
+const lbImages=[{src:'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=85',cap:'Villa exterior — main view'},{src:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&q=85',cap:'Bright open-plan living room'},{src:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=85',cap:"Calacatta marble chef's kitchen"},{src:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400&q=85',cap:'Infinity-edge pool with ocean view'},{src:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=85',cap:'Primary suite with ocean terrace'},{src:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=85',cap:'3-car garage with EV chargers'}];
+let lbIdx=0;
+function openLightbox(idx){lbIdx=idx;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';buildThumbs();showLbImage(lbIdx)}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
+function lbNav(dir){lbIdx=(lbIdx+dir+lbImages.length)%lbImages.length;showLbImage(lbIdx)}
+function showLbImage(i){document.getElementById('lbMainImg').src=lbImages[i].src;document.getElementById('lbCaption').textContent=lbImages[i].cap;document.getElementById('lbCounter').textContent=(i+1)+' / '+lbImages.length;document.querySelectorAll('.lb-thumb').forEach((t,ti)=>t.classList.toggle('active',ti===i))}
+function buildThumbs(){const wrap=document.getElementById('lbThumbs');if(wrap.children.length)return;lbImages.forEach((img,i)=>{const div=document.createElement('div');div.className='lb-thumb'+(i===0?' active':'');div.innerHTML='<img src="'+img.src.replace('w=1400','w=160')+'" alt="Thumb"/>';div.onclick=()=>{lbIdx=i;showLbImage(i)};wrap.appendChild(div)})}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox()});
+document.addEventListener('keydown',e=>{if(document.getElementById('lightbox').classList.contains('open')){if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')lbNav(-1);if(e.key==='ArrowRight')lbNav(1)}});
+document.getElementById('galleryHero').addEventListener('click',function(e){if(!e.target.closest('.gallery-btn'))openLightbox(0)});
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+calcMortgage();
+</script>
+</body>
+</html>

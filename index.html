@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige Estates — Find Your Perfect Property</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A1628;
+      --navy2:  #112240;
+      --ivory:  #F8F4EE;
+      --ivory2: #EDE8DF;
+      --gold:   #C9A84C;
+      --gold2:  #E8C96A;
+      --sage:   #8FA88E;
+      --charcoal: #2D3748;
+      --text:   #4A5568;
+      --white:  #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 20px; height: 20px; fill: var(--navy); }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-ghost {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px 20px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 4px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 9px 22px;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--navy2);
+    }
+    .hero-mosaic {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+      opacity: 0.38;
+      filter: saturate(0.6);
+    }
+    .hero-mosaic-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .mosaic-0 { grid-row: 1 / 3; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        150deg,
+        rgba(10,22,40,0.78) 0%,
+        rgba(10,22,40,0.62) 50%,
+        rgba(10,22,40,0.72) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 820px;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.72);
+      max-width: 540px;
+      margin: 0 auto 42px;
+    }
+
+    /* Search box */
+    .search-box {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 6px 6px 6px 6px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.36);
+      max-width: 720px;
+      width: 100%;
+    }
+    .search-tabs {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 0;
+      position: absolute;
+      top: -44px;
+      left: 0;
+    }
+    .search-wrap { position: relative; width: 100%; }
+    .stab {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.7);
+      transition: background 0.2s, color 0.2s;
+    }
+    .stab.active { background: var(--white); color: var(--navy); }
+    .search-field {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-right: 1px solid var(--ivory2);
+    }
+    .search-field svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+    .search-field input {
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--charcoal);
+      width: 100%;
+      background: transparent;
+    }
+    .search-field input::placeholder { color: #a0aec0; }
+    .search-select {
+      padding: 10px 18px;
+      border-right: 1px solid var(--ivory2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-select select {
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      background: transparent;
+      cursor: pointer;
+      appearance: none;
+      padding-right: 18px;
+    }
+    .search-select-wrap { position: relative; }
+    .search-select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+    .search-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 7px;
+      padding: 13px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+    .search-btn:hover { background: var(--gold2); transform: translateY(-1px); }
+    .search-btn svg { width: 16px; height: 16px; }
+
+    /* Stats bar */
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-stats-inner {
+      background: var(--navy);
+      border-top: 2px solid var(--gold);
+      display: flex;
+      divide: 1px solid rgba(255,255,255,0.08);
+    }
+    .hstat {
+      padding: 22px 48px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .hstat:last-child { border-right: none; }
+    .hstat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hstat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+    }
+
+    /* ── SECTION SHARED ── */
+    .section { padding: 96px 48px; }
+    .section-inner { max-width: 1240px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text);
+      max-width: 520px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FEATURED LISTINGS ── */
+    #listings { background: var(--ivory); }
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .listing-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(10,22,40,0.07);
+      transition: box-shadow 0.3s, transform 0.25s;
+      cursor: pointer;
+    }
+    .listing-card:hover {
+      box-shadow: 0 12px 40px rgba(10,22,40,0.14);
+      transform: translateY(-5px);
+    }
+    .listing-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+    .listing-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .listing-card:hover .listing-img-wrap img { transform: scale(1.06); }
+    .listing-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+    .listing-badge.rent { background: var(--sage); color: var(--white); }
+    .listing-badge.new { background: var(--navy); color: var(--gold); }
+    .listing-fav {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .listing-fav:hover { background: var(--white); }
+    .listing-fav svg { width: 16px; height: 16px; stroke: var(--navy); fill: none; }
+    .listing-body { padding: 24px; }
+    .listing-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .listing-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .listing-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .listing-loc {
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .listing-loc svg { width: 13px; height: 13px; stroke: var(--gold); fill: none; }
+    .listing-meta {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--ivory2);
+      padding-top: 16px;
+    }
+    .lmeta {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      border-right: 1px solid var(--ivory2);
+      padding: 4px 0;
+    }
+    .lmeta:last-child { border-right: none; }
+    .lmeta svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; }
+    .lmeta-val { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    .lmeta-key { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+
+    .view-all-wrap { text-align: center; margin-top: 52px; }
+    .btn-outline-navy {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 13px 32px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); }
+    #why .section-title { color: var(--white); }
+    #why .section-sub { color: rgba(255,255,255,0.6); }
+    #why .section-label { color: var(--gold); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 40px 32px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.08); }
+    .why-card:hover::before { transform: scaleX(1); }
+    .why-icon {
+      width: 52px; height: 52px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .why-icon svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; }
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.15);
+      position: absolute;
+      top: 20px; right: 24px;
+      line-height: 1;
+    }
+    .why-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .why-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── CITIES ── */
+    #cities { background: var(--ivory2); }
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 200px;
+      gap: 16px;
+    }
+    .city-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .city-card:first-child { grid-row: 1 / 3; grid-column: 1; }
+    .city-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      filter: saturate(0.8);
+    }
+    .city-card:hover img { transform: scale(1.07); filter: saturate(1); }
+    .city-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.82) 0%, rgba(10,22,40,0.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+    .city-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .city-count {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--ivory); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 36px 32px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(10,22,40,0.06);
+    }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 16px;
+    }
+    .testi-text {
+      font-size: 0.93rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .testi-name { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+    .testi-role { font-size: 0.75rem; color: var(--text); margin-top: 2px; }
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 18px; letter-spacing: 2px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--navy);
+      padding: 80px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    }
+    .cta-banner-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      max-width: 520px;
+      line-height: 1.25;
+    }
+    .cta-banner h2 em { font-style: italic; color: var(--gold); }
+    .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-gold-lg {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-gold-lg:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-ghost-lg {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost-lg:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060E1A;
+      padding: 72px 48px 32px;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      margin-top: 18px;
+      max-width: 260px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .fsocial {
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .fsocial:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+    .fsocial svg { width: 15px; height: 15px; stroke: rgba(255,255,255,0.6); fill: none; }
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,0.48);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; }
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * { animation: fadeUp 0.7s ease both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.22s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.34s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.46s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .listings-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section { padding: 64px 20px; }
+      .listings-grid, .testi-grid, .cities-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .cities-grid .city-card:first-child { grid-row: auto; grid-column: auto; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .hero-stats { display: none; }
+      .search-box { flex-direction: column; align-items: stretch; border-radius: 8px; }
+      .search-field, .search-select { border-right: none; border-bottom: 1px solid var(--ivory2); }
+      .search-btn { border-radius: 5px; justify-content: center; }
+      .hstat { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Prestige<span>Estates</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="agents.html">Agents</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="listings.html" class="btn-ghost">Browse</a>
+    <a href="contact.html" class="btn-gold">List Property</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-mosaic">
+    <img class="hero-mosaic-img mosaic-0" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt="Luxury home" />
+    <img class="hero-mosaic-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Modern villa" />
+    <img class="hero-mosaic-img" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=600&q=80" alt="Interior" />
+    <img class="hero-mosaic-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Penthouse" />
+    <img class="hero-mosaic-img" src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=600&q=80" alt="Estate" />
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Real Estate</div>
+    <h1 class="hero-headline">
+      Find the Home You've<br><em>Always Dreamed Of</em>
+    </h1>
+    <p class="hero-sub">
+      Discover handpicked luxury properties across the finest neighbourhoods. Your perfect space is one search away.
+    </p>
+
+    <div class="search-wrap">
+      <div class="search-tabs">
+        <button class="stab active" onclick="setTab(this)">Buy</button>
+        <button class="stab" onclick="setTab(this)">Rent</button>
+        <button class="stab" onclick="setTab(this)">New Projects</button>
+      </div>
+      <div class="search-box">
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <input type="text" placeholder="City, neighbourhood, or address…" />
+        </div>
+        <div class="search-select">
+          <div class="search-select-wrap">
+            <select>
+              <option>Property Type</option>
+              <option>House</option>
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Penthouse</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-select">
+          <div class="search-select-wrap">
+            <select>
+              <option>Price Range</option>
+              <option>Under $200K</option>
+              <option>$200K – $500K</option>
+              <option>$500K – $1M</option>
+              <option>$1M – $5M</option>
+              <option>$5M+</option>
+            </select>
+          </div>
+        </div>
+        <button class="search-btn" onclick="window.location='listings.html'">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="hstat">
+        <div class="hstat-num">12,400+</div>
+        <div class="hstat-label">Active Listings</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">8,300+</div>
+        <div class="hstat-label">Happy Clients</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">220+</div>
+        <div class="hstat-label">Expert Agents</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num">18 Yrs</div>
+        <div class="hstat-label">In The Market</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED LISTINGS ── -->
+<section class="section" id="listings">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Hand-picked for you</div>
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-sub">Explore our curated selection of exceptional homes, from city-centre apartments to sprawling countryside estates.</p>
+      </div>
+      <a href="listings.html" class="btn-outline-navy">
+        View All Properties
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="listings-grid">
+      <!-- Card 1 -->
+<div class="listing-card" onclick="window.location.href='property-detail.html'" style="cursor: pointer;">
+  <div class="listing-img-wrap">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80" alt="Oceanview Villa" />
+    <span class="listing-badge">For Sale</span>
+    <div class="listing-fav">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.5"/></svg>
+    </div>
+  </div>
+  <div class="listing-body">
+    <div class="listing-price">$2,450,000 <span>USD</span></div>
+    <div class="listing-title">Oceanview Luxury Villa with Private Pool</div>
+    <div class="listing-loc">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Malibu, California
+    </div>
+    <div class="listing-meta">
+      <div class="lmeta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="lmeta-val">5</span>
+        <span class="lmeta-key">Beds</span>
+      </div>
+      <div class="lmeta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+        <span class="lmeta-val">4</span>
+        <span class="lmeta-key">Baths</span>
+      </div>
+      <div class="lmeta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="lmeta-val">4,200</span>
+        <span class="lmeta-key">Sq Ft</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- Card 2 -->
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Manhattan Penthouse" />
+          <span class="listing-badge rent">For Rent</span>
+          <div class="listing-fav">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-price">$18,500 <span>/month</span></div>
+          <div class="listing-title">Skyline Penthouse with Panoramic City Views</div>
+          <div class="listing-loc">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Manhattan, New York
+          </div>
+          <div class="listing-meta">
+            <div class="lmeta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="lmeta-val">3</span>
+              <span class="lmeta-key">Beds</span>
+            </div>
+            <div class="lmeta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="lmeta-val">3</span>
+              <span class="lmeta-key">Baths</span>
+            </div>
+            <div class="lmeta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="lmeta-val">2,800</span>
+              <span class="lmeta-key">Sq Ft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="listing-card">
+        <div class="listing-img-wrap">
+          <img src="https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=700&q=80" alt="Beverly Hills Estate" />
+          <span class="listing-badge new">New</span>
+          <div class="listing-fav">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+        <div class="listing-body">
+          <div class="listing-price">$5,900,000 <span>USD</span></div>
+          <div class="listing-title">Contemporary Estate with Guest House & Tennis Court</div>
+          <div class="listing-loc">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Beverly Hills, California
+          </div>
+          <div class="listing-meta">
+            <div class="lmeta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="lmeta-val">7</span>
+              <span class="lmeta-key">Beds</span>
+            </div>
+            <div class="lmeta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 12h16M4 12a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2M4 12v6a2 2 0 002 2h12a2 2 0 002-2v-6"/></svg>
+              <span class="lmeta-val">6</span>
+              <span class="lmeta-key">Baths</span>
+            </div>
+            <div class="lmeta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <span class="lmeta-val">8,600</span>
+              <span class="lmeta-key">Sq Ft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all-wrap">
+      <a href="listings.html" class="btn-outline-navy">
+        Explore All 12,400+ Properties
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="section" id="why">
+  <div class="section-inner">
+    <div>
+      <div class="section-label">Why Prestige Estates</div>
+      <h2 class="section-title">The Advantage of Working<br>With the Best</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div class="why-title">Verified Listings Only</div>
+        <div class="why-desc">Every property on our platform undergoes a rigorous three-step verification process before it ever reaches your screen.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div class="why-title">Expert Agent Network</div>
+        <div class="why-desc">Our 220+ certified agents bring deep local expertise and negotiation skills honed over decades in premium real estate.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="why-title">Real-Time Market Data</div>
+        <div class="why-desc">Access live pricing trends, neighbourhood analytics, and investment insights so you always make data-backed decisions.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="why-title">End-to-End Support</div>
+        <div class="why-desc">From your first search to closing day, our dedicated concierge team is with you every step — including legal and financing guidance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CITIES ── -->
+<section class="section" id="cities">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Explore by Location</div>
+        <h2 class="section-title">Browse Top Cities</h2>
+        <p class="section-sub">From coastal retreats to urban powerhouses — find your ideal market.</p>
+      </div>
+    </div>
+    <div class="cities-grid">
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=700&q=80" alt="Los Angeles" />
+        <div class="city-overlay">
+          <div class="city-name">Los Angeles</div>
+          <div class="city-count">3,240 properties</div>
+        </div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York" />
+        <div class="city-overlay">
+          <div class="city-name">New York</div>
+          <div class="city-count">4,810 properties</div>
+        </div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=600&q=80" alt="Miami" />
+        <div class="city-overlay">
+          <div class="city-name">Miami</div>
+          <div class="city-count">1,920 properties</div>
+        </div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&q=80" alt="San Francisco" />
+        <div class="city-overlay">
+          <div class="city-name">San Francisco</div>
+          <div class="city-count">2,150 properties</div>
+        </div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80" alt="Chicago" />
+        <div class="city-overlay">
+          <div class="city-name">Chicago</div>
+          <div class="city-count">1,480 properties</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section" id="testimonials">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Client Stories</div>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-sub">Real experiences from real buyers, sellers, and renters who trusted Prestige Estates.</p>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The team at Prestige Estates made buying our first home an absolute joy. Their agent's knowledge of the Beverly Hills market saved us over $80,000 in negotiations.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James Carter" />
+          <div>
+            <div class="testi-name">James Carter</div>
+            <div class="testi-role">Homeowner · Beverly Hills, CA</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">We listed our Manhattan penthouse and had three qualified offers within a week — all above asking price. The marketing strategy was flawless from the very first day.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sophia Lin" />
+          <div>
+            <div class="testi-name">Sophia Lin</div>
+            <div class="testi-role">Property Seller · Manhattan, NY</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">As a first-time investor, I was nervous. The Prestige team walked me through every step, identified the right property, and my Miami condo already appreciated 22% in one year.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=100&q=80" alt="Marcus Williams" />
+          <div>
+            <div class="testi-name">Marcus Williams</div>
+            <div class="testi-role">Real Estate Investor · Miami, FL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<div class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Ready to Find Your <em>Dream Home?</em><br>Let's Start the Search Today.</h2>
+    <div class="cta-actions">
+      <a href="listings.html" class="btn-gold-lg">Browse Properties</a>
+      <a href="contact.html" class="btn-ghost-lg">Talk to an Agent</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg>
+          </div>
+          <span class="nav-logo-text">Prestige<span>Estates</span></span>
+        </a>
+        <p>Connecting discerning buyers with exceptional properties since 2006. Premium real estate, personal service, proven results.</p>
+        <div class="footer-socials">
+          <div class="fsocial">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div class="fsocial">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div class="fsocial">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div class="fsocial">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <ul>
+          <li><a href="listings.html">Buy a Home</a></li>
+          <li><a href="listings.html">Rent a Property</a></li>
+          <li><a href="listings.html">New Developments</a></li>
+          <li><a href="listings.html">Commercial Space</a></li>
+          <li><a href="listings.html">Luxury Estates</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Mortgage Calculator</a></li>
+          <li><a href="#">Market Reports</a></li>
+          <li><a href="#">Buyer's Guide</a></li>
+          <li><a href="#">Seller's Guide</a></li>
+          <li><a href="#">Investment Tips</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Ego TECHworld projects. All rights reserved.</p>
+      <ul class="footer-bottom-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Cookie Settings</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Search tabs
+  function setTab(el) {
+    document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Favourite toggle
+  document.querySelectorAll('.listing-fav').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const svg = btn.querySelector('svg path');
+      const active = btn.dataset.active === 'true';
+      svg.style.fill = active ? 'none' : '#C9A84C';
+      svg.style.stroke = active ? '#0A1628' : '#C9A84C';
+      btn.dataset.active = active ? 'false' : 'true';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Prestige Estates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0A1628;
+      --navy2:    #112240;
+      --navy3:    #1A3254;
+      --ivory:    #F8F4EE;
+      --ivory2:   #EDE8DF;
+      --ivory3:   #E2DDD4;
+      --gold:     #C9A84C;
+      --gold2:    #E8C96A;
+      --gold3:    rgba(201,168,76,0.12);
+      --sage:     #8FA88E;
+      --charcoal: #2D3748;
+      --text:     #4A5568;
+      --muted:    #718096;
+      --white:    #FFFFFF;
+      --green:    #38A169;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 68px;
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,.22);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { width: 34px; height: 34px; background: var(--gold); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon svg { width: 18px; height: 18px; fill: var(--navy); }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 700; color: var(--white); }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: .82rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.72); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost-sm { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--white); text-decoration: none; padding: 8px 18px; border: 1.5px solid rgba(255,255,255,.3); border-radius: 4px; transition: border-color .2s, color .2s; }
+    .btn-ghost-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold-sm { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--gold); text-decoration: none; padding: 8px 20px; border-radius: 4px; transition: background .2s; }
+    .btn-gold-sm:hover { background: var(--gold2); }
+
+    /* ── HERO ── */
+    .about-hero {
+      margin-top: 68px;
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .hero-left {
+      background: var(--navy);
+      padding: 80px 64px 80px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left::before {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* Decorative large quotation mark */
+    .hero-left::after {
+      content: '\201C';
+      position: absolute; top: 32px; right: 40px;
+      font-family: 'Playfair Display', serif;
+      font-size: 14rem; line-height: 1;
+      color: rgba(201,168,76,.06);
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); opacity: .5; }
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; line-height: 1.22;
+      color: var(--white); margin-bottom: 28px;
+      position: relative; z-index: 1;
+    }
+    .hero-quote em { font-style: italic; color: var(--gold); display: block; }
+    .hero-attribution {
+      font-size: .82rem; color: rgba(255,255,255,.45);
+      display: flex; align-items: center; gap: 12px;
+      position: relative; z-index: 1;
+    }
+    .hero-attribution::before { content: '—'; }
+    .hero-attribution strong { color: rgba(255,255,255,.75); font-weight: 600; }
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: saturate(.7) brightness(.9);
+      transition: filter 1.2s;
+    }
+    .hero-right:hover img { filter: saturate(1) brightness(1); }
+    .hero-right-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,22,40,.35) 0%, transparent 50%);
+    }
+    /* Founding year stamp */
+    .founding-stamp {
+      position: absolute; bottom: 40px; right: 40px;
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 2px solid rgba(201,168,76,.6);
+      background: rgba(10,22,40,.75);
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .stamp-year { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stamp-label { font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 5px; }
+
+    /* ── MISSION STRIP ── */
+    .mission-strip {
+      background: var(--gold);
+      padding: 36px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .mission-strip p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 600; line-height: 1.5;
+      color: var(--navy); max-width: 720px;
+      font-style: italic;
+    }
+    .mission-strip-right {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(10,22,40,.55); white-space: nowrap;
+    }
+
+    /* ── BY THE NUMBERS ── */
+    .numbers-section {
+      background: var(--white);
+      padding: 80px 72px;
+    }
+    .numbers-inner { max-width: 1240px; margin: 0 auto; }
+    .numbers-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 0; margin-top: 48px;
+      border: 1px solid var(--ivory2); border-radius: 12px; overflow: hidden;
+    }
+    .num-block {
+      padding: 36px 24px; text-align: center;
+      border-right: 1px solid var(--ivory2);
+      position: relative; transition: background .25s;
+    }
+    .num-block:last-child { border-right: none; }
+    .num-block:hover { background: var(--ivory); }
+    .num-block::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 2px; background: var(--gold);
+      transition: width .3s;
+    }
+    .num-block:hover::after { width: 60%; }
+    .num-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--navy); line-height: 1;
+    }
+    .num-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-top: 8px;
+    }
+    .num-sub { font-size: .78rem; color: var(--text); margin-top: 6px; line-height: 1.4; }
+
+    /* ── SECTION SHARED ── */
+    .section-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700; color: var(--navy); line-height: 1.18;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-body {
+      font-size: .95rem; line-height: 1.82; color: var(--text);
+    }
+    .section-body p + p { margin-top: 14px; }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      padding: 88px 72px;
+      background: var(--ivory);
+    }
+    .story-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .story-img-wrap {
+      position: relative;
+    }
+    .story-img-main {
+      width: 100%; border-radius: 12px;
+      aspect-ratio: 4/3; object-fit: cover;
+      filter: saturate(.8);
+      transition: filter .4s;
+    }
+    .story-img-wrap:hover .story-img-main { filter: saturate(1); }
+    .story-img-accent {
+      position: absolute;
+      width: 48%; bottom: -24px; right: -24px;
+      border-radius: 8px;
+      aspect-ratio: 4/3; object-fit: cover;
+      border: 4px solid var(--ivory);
+      box-shadow: 0 8px 32px rgba(10,22,40,.18);
+      filter: saturate(.75);
+      transition: filter .4s;
+    }
+    .story-img-wrap:hover .story-img-accent { filter: saturate(1); }
+    .story-text { padding-bottom: 24px; }
+    .story-text .section-title { margin-bottom: 20px; }
+    .story-text .section-body { margin-bottom: 28px; }
+    .story-signature {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 400; font-style: italic;
+      color: var(--navy); opacity: .55;
+      margin-top: 24px;
+    }
+
+    /* ── TIMELINE ── (signature element) ── */
+    .timeline-section {
+      background: var(--navy);
+      padding: 88px 0 0;
+      overflow: hidden;
+    }
+    .timeline-header {
+      max-width: 1240px; margin: 0 auto;
+      padding: 0 72px 64px;
+    }
+    .timeline-header .section-title { color: var(--white); }
+    .timeline-header .section-title em { color: var(--gold); }
+    .timeline-header .section-eyebrow { color: var(--gold); }
+
+    /* Horizontal scrolling timeline */
+    .timeline-track-outer {
+      overflow-x: auto;
+      overflow-y: visible;
+      padding-bottom: 56px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(201,168,76,.3) transparent;
+      cursor: grab;
+    }
+    .timeline-track-outer:active { cursor: grabbing; }
+    .timeline-track-outer::-webkit-scrollbar { height: 3px; }
+    .timeline-track-outer::-webkit-scrollbar-thumb { background: rgba(201,168,76,.3); border-radius: 4px; }
+
+    .timeline-track {
+      display: flex;
+      gap: 0;
+      padding: 0 72px;
+      position: relative;
+      width: max-content;
+    }
+    /* The continuous gold line */
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 72px; right: 72px;
+      height: 2px;
+      background: linear-gradient(to right, rgba(201,168,76,.2), var(--gold) 15%, var(--gold) 85%, rgba(201,168,76,.2));
+    }
+
+    .tl-item {
+      flex-shrink: 0;
+      width: 280px;
+      padding: 0 32px 0 0;
+      position: relative;
+    }
+    .tl-dot {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid rgba(201,168,76,.35);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+      position: relative; z-index: 2;
+      transition: border-color .3s, background .3s;
+    }
+    .tl-item:hover .tl-dot {
+      border-color: var(--gold);
+      background: rgba(201,168,76,.1);
+    }
+    .tl-dot.milestone {
+      width: 64px; height: 64px;
+      border: 2px solid var(--gold);
+      background: rgba(201,168,76,.1);
+      margin-top: -4px;
+    }
+    .tl-dot svg { width: 22px; height: 22px; stroke: rgba(201,168,76,.6); fill: none; stroke-width: 1.5; }
+    .tl-dot.milestone svg { stroke: var(--gold); }
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .tl-title {
+      font-size: .9rem; font-weight: 700; color: var(--white);
+      margin-bottom: 8px; line-height: 1.35;
+    }
+    .tl-desc {
+      font-size: .8rem; line-height: 1.65; color: rgba(255,255,255,.45);
+    }
+    .tl-scroll-hint {
+      text-align: center;
+      padding: 20px 0 32px;
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .tl-scroll-hint svg { width: 16px; height: 16px; stroke: rgba(255,255,255,.25); fill: none; }
+
+    /* ── VALUES SECTION ── */
+    .values-section {
+      background: var(--ivory2);
+      padding: 88px 72px;
+    }
+    .values-inner { max-width: 1240px; margin: 0 auto; }
+    .values-head {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: end;
+      margin-bottom: 56px;
+    }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .value-card {
+      background: var(--white);
+      border-radius: 12px; padding: 36px 28px;
+      border: 1px solid var(--ivory3);
+      transition: box-shadow .3s, transform .25s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .value-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .value-card:hover { box-shadow: 0 8px 32px rgba(10,22,40,.1); transform: translateY(-4px); border-color: rgba(201,168,76,.2); }
+    .value-card:hover::after { transform: scaleX(1); }
+    .value-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--gold3);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .value-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .value-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .value-desc { font-size: .86rem; line-height: 1.72; color: var(--text); }
+
+    /* ── LEADERSHIP SECTION ── */
+    .leadership-section {
+      background: var(--white);
+      padding: 88px 72px;
+    }
+    .leadership-inner { max-width: 1240px; margin: 0 auto; }
+    .leadership-head { text-align: center; margin-bottom: 56px; }
+    .leadership-head .section-eyebrow { margin-bottom: 10px; }
+    .leadership-head .section-title { margin-bottom: 14px; }
+    .leadership-head p { font-size: .95rem; color: var(--text); max-width: 520px; margin: 0 auto; }
+
+    .leadership-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .leader-card {
+      text-align: center;
+      transition: transform .25s;
+    }
+    .leader-card:hover { transform: translateY(-4px); }
+    .leader-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      background: var(--ivory2);
+    }
+    .leader-photo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      filter: saturate(.8);
+      transition: filter .4s, transform .5s;
+    }
+    .leader-card:hover .leader-photo-wrap img { filter: saturate(1); transform: scale(1.04); }
+    /* Gold line reveal on hover */
+    .leader-photo-wrap::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s;
+    }
+    .leader-card:hover .leader-photo-wrap::after { transform: scaleX(1); }
+    .leader-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .leader-title { font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+    .leader-bio { font-size: .8rem; line-height: 1.6; color: var(--text); }
+
+    /* ── AWARDS SECTION ── */
+    .awards-section {
+      background: var(--ivory);
+      padding: 72px 72px;
+      border-top: 1px solid var(--ivory2);
+    }
+    .awards-inner { max-width: 1240px; margin: 0 auto; }
+    .awards-head { text-align: center; margin-bottom: 48px; }
+    .awards-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .award-card {
+      background: var(--white);
+      border-radius: 10px; padding: 28px 20px;
+      text-align: center;
+      border: 1px solid var(--ivory2);
+      transition: box-shadow .3s, border-color .3s;
+    }
+    .award-card:hover { box-shadow: 0 6px 28px rgba(10,22,40,.08); border-color: rgba(201,168,76,.25); }
+    .award-icon {
+      font-size: 2rem; margin-bottom: 12px; display: block;
+      line-height: 1;
+    }
+    .award-name { font-size: .88rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .award-body { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+    .award-year { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-top: 8px; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--navy);
+      padding: 80px 72px;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-band-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700; color: var(--white); max-width: 520px; line-height: 1.25;
+    }
+    .cta-band h2 em { font-style: italic; color: var(--gold); }
+    .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-gold-lg {
+      background: var(--gold); color: var(--navy);
+      font-size: .88rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      padding: 15px 32px; border-radius: 5px;
+      text-decoration: none; transition: background .2s, transform .15s; display: inline-block;
+    }
+    .btn-gold-lg:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-ghost-lg {
+      color: rgba(255,255,255,.8); font-size: .88rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 15px 32px; border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,.28); text-decoration: none;
+      transition: border-color .2s, color .2s; display: inline-block;
+    }
+    .btn-ghost-lg:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer { background: #060E1A; padding: 40px 72px 28px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand p { font-size: .86rem; line-height: 1.75; color: rgba(255,255,255,.42); margin-top: 16px; max-width: 240px; }
+    .footer-col h4 { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--white); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: .84rem; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.3); }
+    .footer-bottom-links { display: flex; gap: 20px; list-style: none; }
+    .footer-bottom-links a { font-size: .78rem; color: rgba(255,255,255,.28); text-decoration: none; transition: color .2s; }
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .about-hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 420px; }
+      .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+      .numbers-grid { grid-template-columns: repeat(3, 1fr); }
+      .num-block:nth-child(3) { border-right: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 860px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .about-hero { min-height: auto; }
+      .hero-left { padding: 56px 28px; }
+      .hero-left::after { display: none; }
+      .mission-strip { padding: 28px 28px; }
+      .numbers-section { padding: 56px 28px; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .num-block:nth-child(3) { border-right: 1px solid var(--ivory2); }
+      .num-block:nth-child(2n) { border-right: none; }
+      .story-section { padding: 56px 28px; }
+      .story-inner { grid-template-columns: 1fr; gap: 40px; }
+      .story-img-accent { display: none; }
+      .timeline-section { padding: 56px 0 0; }
+      .timeline-header { padding: 0 28px 40px; }
+      .timeline-track { padding: 0 28px; }
+      .timeline-track::before { left: 28px; right: 28px; }
+      .values-section { padding: 56px 28px; }
+      .values-head { grid-template-columns: 1fr; gap: 24px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .leadership-section { padding: 56px 28px; }
+      .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+      .awards-section { padding: 48px 28px; }
+      .awards-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-band { padding: 56px 28px; }
+      footer { padding: 36px 28px 24px; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+    <span class="nav-logo-text">Prestige<span>Estates</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="agents.html">Agents</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="listings.html" class="btn-ghost-sm">Browse</a>
+    <a href="contact.html" class="btn-gold-sm">List Property</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Est. 2006 · Los Angeles, CA</div>
+    <h1 class="hero-quote">
+      We don't just sell properties —
+      <em>we hand people the life they've been working toward.</em>
+    </h1>
+    <div class="hero-attribution">
+      <strong>Richard Harlow</strong>&nbsp;· Founder &amp; Chairman, Prestige Estates
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=85" alt="Modern luxury office interior" />
+    <div class="hero-right-overlay"></div>
+    <div class="founding-stamp">
+      <div class="stamp-year">2006</div>
+      <div class="stamp-label">Founded</div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION STRIP -->
+<div class="mission-strip">
+  <p>"Our mission is simple: to make the experience of buying, selling, or renting a property as seamless and rewarding as the property itself."</p>
+  <div class="mission-strip-right">Our Mission</div>
+</div>
+
+<!-- BY THE NUMBERS -->
+<div class="numbers-section">
+  <div class="numbers-inner">
+    <div class="section-eyebrow">By the Numbers</div>
+    <div class="section-title" style="margin-bottom:0">Eighteen years. <em style="font-style:italic;color:var(--gold)">Undeniable results.</em></div>
+    <div class="numbers-grid">
+      <div class="num-block">
+        <div class="num-val">$12B+</div>
+        <div class="num-label">Total Sales Volume</div>
+        <div class="num-sub">Across all markets since founding</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val">8,300+</div>
+        <div class="num-label">Families Served</div>
+        <div class="num-sub">Buyers, sellers &amp; investors</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val">220+</div>
+        <div class="num-label">Licensed Agents</div>
+        <div class="num-sub">Across 14 US markets</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val">4.9★</div>
+        <div class="num-label">Average Rating</div>
+        <div class="num-sub">From 8,300+ verified reviews</div>
+      </div>
+      <div class="num-block">
+        <div class="num-val">97%</div>
+        <div class="num-label">Client Retention</div>
+        <div class="num-sub">Return or refer a friend</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<div class="story-section">
+  <div class="story-inner">
+    <div class="story-img-wrap">
+      <img class="story-img-main" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Prestige Estates first office" />
+      <img class="story-img-accent" src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=500&q=80" alt="Team at work" />
+    </div>
+    <div class="story-text">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Built on a Handshake,<br><em>Grown on Trust</em></h2>
+      <div class="section-body" style="margin-top:18px">
+        <p>Prestige Estates began in 2006 in a single rented office on Wilshire Boulevard, with one desk, two phones, and a belief that the luxury real estate industry was due for a rethink. Its founder, Richard Harlow, had spent a decade as a senior partner at a white-glove law firm before becoming convinced that the property transaction — often the largest financial moment in a person's life — deserved the same level of care, rigour, and discretion that the best legal teams brought to complex deals.</p>
+        <p>The first year was lean. But word spread quickly. Within eighteen months, Prestige had completed more than $40M in transactions — entirely through referrals. There was no advertising, no billboards. Just clients who told their friends.</p>
+        <p>Today, Prestige operates across 14 major US markets with over 220 agents. The philosophy hasn't changed: every client gets the full attention of a senior advisor, not a junior assistant. Every listing is treated like a flagship. And no transaction closes until the client is genuinely ready — even if that means walking away from a commission.</p>
+      </div>
+      <div class="story-signature">Richard Harlow</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-section">
+  <div class="timeline-header">
+    <div class="section-eyebrow">Our Journey</div>
+    <h2 class="section-title" style="color:var(--white)">18 Years of <em>Milestones</em></h2>
+  </div>
+
+  <div class="timeline-track-outer" id="tlOuter">
+    <div class="timeline-track" id="tlTrack">
+
+      <div class="tl-item">
+        <div class="tl-dot milestone">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="tl-year">2006</div>
+        <div class="tl-title">Doors Open on Wilshire Blvd</div>
+        <div class="tl-desc">Richard Harlow opens the first Prestige Estates office in Los Angeles with a team of three. $14M in transactions in the first twelve months.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="tl-year">2008</div>
+        <div class="tl-title">Team Grows to 18 Agents</div>
+        <div class="tl-desc">Despite the financial crisis, Prestige doubles down on quality hires, recruiting talent from rival firms. Annual volume hits $120M.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="tl-year">2010</div>
+        <div class="tl-title">Prestige Verified Program Launched</div>
+        <div class="tl-desc">Industry-first three-step listing verification process. All properties inspected and documented before any client ever steps through the door.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot milestone">
+          <svg viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        </div>
+        <div class="tl-year">2012</div>
+        <div class="tl-title">New York Expansion</div>
+        <div class="tl-desc">Prestige opens its Manhattan office in Tribeca — the first step in a national expansion plan. Volume crosses $400M for the first time.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="tl-year">2014</div>
+        <div class="tl-title">Digital Platform Relaunched</div>
+        <div class="tl-desc">Prestige.com redesigned from the ground up with 3D virtual tours, neighbourhood analytics, and a fully mobile-native search experience.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </div>
+        <div class="tl-year">2016</div>
+        <div class="tl-title">Ranked #1 Luxury Brokerage — West Coast</div>
+        <div class="tl-desc">Real Estate Executive Magazine names Prestige the top luxury brokerage on the West Coast for the first of what would become four consecutive years.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot milestone">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="tl-year">2018</div>
+        <div class="tl-title">$1 Billion Single-Year Volume</div>
+        <div class="tl-desc">Prestige closes its first $1B year — a milestone achieved by fewer than 60 brokerages in US history. Staff celebration at the Beverly Hills office is still talked about.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="tl-year">2020</div>
+        <div class="tl-title">Miami &amp; Austin Offices Open</div>
+        <div class="tl-desc">Prestige moves into two of the fastest-growing luxury markets in the US. The Miami team closes $180M in its first full year of operation.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">
+          <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.361a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        </div>
+        <div class="tl-year">2022</div>
+        <div class="tl-title">Virtual Tour Technology Rollout</div>
+        <div class="tl-desc">Every listing receives a full 3D Matterport scan and AI-powered virtual staging. Time-to-offer drops by 34% across the portfolio.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot milestone">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="tl-year">2024</div>
+        <div class="tl-title">$2.4B in Annual Sales · 14 Markets</div>
+        <div class="tl-desc">Prestige closes its best year ever and celebrates 18 years in business. 220+ agents. 8,300+ families served. The next chapter begins.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tl-scroll-hint">
+    <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    Scroll to explore our history
+    <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+</div>
+
+<!-- VALUES SECTION -->
+<div class="values-section">
+  <div class="values-inner">
+    <div class="values-head">
+      <div>
+        <div class="section-eyebrow">What We Stand For</div>
+        <h2 class="section-title">The Principles That<br><em>Guide Every Decision</em></h2>
+      </div>
+      <p style="font-size:.95rem;line-height:1.75;color:var(--text)">Every brokerage says they put clients first. We've built our entire operating model around it — from how we hire agents to how we structure commissions.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="value-title">Uncompromising Integrity</div>
+        <div class="value-desc">We operate on a no-pressure model. Clients are never rushed into a decision, and our agents are compensated on client satisfaction — not just closed deals. If a property isn't right, we say so.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="value-title">Radical Transparency</div>
+        <div class="value-desc">Every Prestige listing comes with a full property disclosure packet, verified inspection history, and a market comparables report — before the client even asks for it.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="value-title">People Before Commission</div>
+        <div class="value-desc">Our bonus structure rewards long-term client relationships, not short-term closings. Agents who keep clients coming back year after year earn more than those who close once and move on.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="value-title">Excellence as Standard</div>
+        <div class="value-desc">Every listing photograph is shot by a certified architectural photographer. Every floorplan is laser-measured. Every marketing pack is designed by professionals. There is no "good enough" at Prestige.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="value-title">Innovation Without Gimmicks</div>
+        <div class="value-desc">We adopt technology when it genuinely improves the client experience — not because a competitor does. Virtual tours, AI-assisted valuation, and real-time market data are tools, not theatre.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="value-title">Long-Term Thinking</div>
+        <div class="value-desc">Our clients aren't transactions — they're relationships. More than 60% of our business comes from clients who have worked with us before or were referred by someone who did. That keeps us honest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERSHIP SECTION -->
+<div class="leadership-section">
+  <div class="leadership-inner">
+    <div class="leadership-head">
+      <div class="section-eyebrow">The People Behind the Brand</div>
+      <h2 class="section-title">Our Leadership Team</h2>
+      <p>A small group of exceptionally experienced professionals who set the tone, culture, and standards for every agent and every transaction at Prestige.</p>
+    </div>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Richard Harlow" />
+        </div>
+        <div class="leader-name">Richard Harlow</div>
+        <div class="leader-title">Founder &amp; Chairman</div>
+        <div class="leader-bio">Former senior partner at Stanton &amp; Harlow LLP. Built Prestige from one desk to $2.4B in annual volume over 18 years.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Claire Ashton" />
+        </div>
+        <div class="leader-name">Claire Ashton</div>
+        <div class="leader-title">Chief Executive Officer</div>
+        <div class="leader-bio">Former Head of Real Estate at Goldman Sachs Private Wealth. Joined Prestige in 2014 and was named CEO in 2020.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt="David Park" />
+        </div>
+        <div class="leader-name">David Park</div>
+        <div class="leader-title">Chief Operating Officer</div>
+        <div class="leader-bio">Oversaw the operational expansion into 14 markets. Built the Prestige Verified compliance framework that became an industry benchmark.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80" alt="Mara Evans" />
+        </div>
+        <div class="leader-name">Mara Evans</div>
+        <div class="leader-title">Chief Marketing Officer</div>
+        <div class="leader-bio">Award-winning brand strategist previously at Sotheby's International. Responsible for the Prestige visual identity and all client communications.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AWARDS SECTION -->
+<div class="awards-section">
+  <div class="awards-inner">
+    <div class="awards-head">
+      <div class="section-eyebrow">Recognition</div>
+      <h2 class="section-title" style="margin-bottom:6px">Awards &amp; Accolades</h2>
+      <p style="font-size:.88rem;color:var(--muted);margin-top:8px">Recognition from the industry confirms what our clients already know.</p>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card">
+        <span class="award-icon">🏆</span>
+        <div class="award-name">#1 Luxury Brokerage</div>
+        <div class="award-body">West Coast · Real Estate Executive Magazine · Four consecutive years</div>
+        <div class="award-year">2020 · 2021 · 2022 · 2023</div>
+      </div>
+      <div class="award-card">
+        <span class="award-icon">⭐</span>
+        <div class="award-name">Best in Client Service</div>
+        <div class="award-body">JD Power US Real Estate Satisfaction Study · Highest rated independent brokerage</div>
+        <div class="award-year">2022 &amp; 2023</div>
+      </div>
+      <div class="award-card">
+        <span class="award-icon">🌿</span>
+        <div class="award-name">Sustainable Business Leader</div>
+        <div class="award-body">LA Business Journal · Carbon-neutral operations since 2021, 100% renewable-energy offices</div>
+        <div class="award-year">2021 · 2022 · 2023</div>
+      </div>
+      <div class="award-card">
+        <span class="award-icon">💼</span>
+        <div class="award-name">Top Workplace — Real Estate</div>
+        <div class="award-body">Fortune Magazine Best Places to Work · Recognised for agent compensation and culture</div>
+        <div class="award-year">2019 · 2021 · 2024</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <h2>Ready to Work With<br><em>the Best in the Business?</em></h2>
+    <div class="cta-actions">
+      <a href="listings.html" class="btn-gold-lg">Browse Properties</a>
+      <a href="contact.html" class="btn-ghost-lg">Speak to an Agent</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+          <span class="nav-logo-text">Prestige<span>Estates</span></span>
+        </a>
+        <p>Connecting discerning buyers with exceptional properties since 2006. Premium real estate, personal service, proven results.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <ul>
+          <li><a href="listings.html">Buy a Home</a></li>
+          <li><a href="listings.html">Rent a Property</a></li>
+          <li><a href="listings.html">New Developments</a></li>
+          <li><a href="listings.html">Commercial Space</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Market Reports</a></li>
+          <li><a href="#">Buyer's Guide</a></li>
+          <li><a href="#">Seller's Guide</a></li>
+          <li><a href="#">Investment Tips</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Prestige Estates. All rights reserved.</p>
+      <ul class="footer-bottom-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Cookie Settings</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Drag-to-scroll timeline ──
+  const outer = document.getElementById('tlOuter');
+  let isDragging = false, startX = 0, scrollStart = 0;
+
+  outer.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.pageX - outer.offsetLeft;
+    scrollStart = outer.scrollLeft;
+    outer.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const x = e.pageX - outer.offsetLeft;
+    outer.scrollLeft = scrollStart - (x - startX);
+  });
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    outer.style.userSelect = '';
+  });
+
+  // Touch support
+  outer.addEventListener('touchstart', e => {
+    startX = e.touches[0].pageX;
+    scrollStart = outer.scrollLeft;
+  }, { passive: true });
+  outer.addEventListener('touchmove', e => {
+    const x = e.touches[0].pageX;
+    outer.scrollLeft = scrollStart - (x - startX);
+  }, { passive: true });
+</script>
+
+</body>
+</html>

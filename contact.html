@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Prestige Estates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0A1628;
+      --navy2:    #112240;
+      --navy3:    #1B3256;
+      --ivory:    #F8F4EE;
+      --ivory2:   #EDE8DF;
+      --ivory3:   #E2DDD4;
+      --gold:     #C9A84C;
+      --gold2:    #E8C96A;
+      --sage:     #8FA88E;
+      --charcoal: #2D3748;
+      --text:     #4A5568;
+      --muted:    #718096;
+      --white:    #FFFFFF;
+      --green:    #38A169;
+      --red:      #E53E3E;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 68px;
+      background: var(--navy);
+      box-shadow: 0 1px 0 rgba(255,255,255,.06);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { width: 34px; height: 34px; background: var(--gold); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon svg { width: 18px; height: 18px; fill: var(--navy); }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 700; color: var(--white); }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: .82rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost-sm { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--white); text-decoration: none; padding: 8px 18px; border: 1.5px solid rgba(255,255,255,.25); border-radius: 4px; transition: border-color .2s, color .2s; }
+    .btn-ghost-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold-sm { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--gold); text-decoration: none; padding: 8px 20px; border-radius: 4px; transition: background .2s; }
+    .btn-gold-sm:hover { background: var(--gold2); }
+
+    /* ── MAIN SPLIT LAYOUT ── */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── LEFT PANEL ── */
+    .contact-left {
+      background: var(--navy);
+      padding: 108px 56px 60px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle radial glow bottom-left */
+    .contact-left::before {
+      content: '';
+      position: absolute; bottom: -120px; left: -80px;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .contact-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .73rem; color: rgba(255,255,255,.32);
+      margin-bottom: 36px;
+    }
+    .contact-breadcrumb a { color: rgba(255,255,255,.32); text-decoration: none; transition: color .2s; }
+    .contact-breadcrumb a:hover { color: var(--gold); }
+    .contact-breadcrumb svg { width: 9px; height: 9px; stroke: rgba(255,255,255,.2); fill: none; }
+
+    .contact-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .contact-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); opacity: .5; }
+
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+      font-weight: 700; line-height: 1.15; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .contact-title em { font-style: italic; color: var(--gold); }
+
+    .contact-sub {
+      font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,.48);
+      margin-bottom: 32px; max-width: 380px;
+    }
+
+    /* Intent tabs */
+    .intent-tabs {
+      display: flex; gap: 6px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .itab {
+      font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 9px 18px; border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.5); background: none; cursor: pointer;
+      transition: all .2s;
+    }
+    .itab:hover { border-color: rgba(201,168,76,.4); color: rgba(255,255,255,.8); }
+    .itab.active { border-color: var(--gold); background: rgba(201,168,76,.1); color: var(--gold); }
+
+    /* Form */
+    .contact-form { flex: 1; }
+    .form-panel { display: none; }
+    .form-panel.active { display: block; }
+
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-bottom: 14px;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+
+    .field-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .field-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    .field-label .req { color: var(--gold); margin-left: 2px; }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 7px;
+      padding: 12px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color .2s, background .2s;
+      appearance: none;
+    }
+    .field-input::placeholder, .field-textarea::placeholder { color: rgba(255,255,255,.22); }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,.09);
+    }
+    .field-input.error, .field-select.error, .field-textarea.error { border-color: var(--red); }
+
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.35)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+    .field-select option { background: var(--navy2); color: var(--white); }
+
+    .field-textarea { resize: vertical; min-height: 96px; line-height: 1.55; }
+
+    .field-error {
+      font-size: .68rem; color: var(--red); margin-top: 3px;
+      display: none;
+    }
+    .field-error.show { display: block; }
+
+    /* Budget / price range row */
+    .price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+    /* Preferred contact time */
+    .time-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .time-chip {
+      font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+      padding: 7px 14px; border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.45); background: none; cursor: pointer;
+      transition: all .2s;
+    }
+    .time-chip:hover { border-color: rgba(201,168,76,.35); color: rgba(255,255,255,.7); }
+    .time-chip.active { border-color: var(--gold); background: rgba(201,168,76,.1); color: var(--gold); }
+
+    /* Consent */
+    .consent-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin: 18px 0 22px; cursor: pointer;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 16px; height: 16px; flex-shrink: 0;
+      accent-color: var(--gold); margin-top: 2px; cursor: pointer;
+    }
+    .consent-text {
+      font-size: .78rem; line-height: 1.55; color: rgba(255,255,255,.38);
+    }
+    .consent-text a { color: rgba(201,168,76,.7); text-decoration: underline; }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      background: var(--gold); color: var(--navy);
+      border: none; border-radius: 8px; padding: 15px;
+      font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .submit-btn:hover { background: var(--gold2); transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn svg { width: 16px; height: 16px; stroke: var(--navy); fill: none; }
+    .submit-btn.loading { opacity: .7; pointer-events: none; }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center; padding: 48px 0;
+    }
+    .form-success.show { display: block; }
+    .success-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(56,161,105,.12); border: 2px solid rgba(56,161,105,.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .success-icon svg { width: 32px; height: 32px; stroke: var(--green); fill: none; }
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 10px;
+    }
+    .success-sub { font-size: .88rem; line-height: 1.65; color: rgba(255,255,255,.45); max-width: 340px; margin: 0 auto 24px; }
+    .success-reset { font-size: .78rem; font-weight: 600; color: var(--gold); background: none; border: none; cursor: pointer; text-decoration: underline; }
+
+    /* Direct contacts */
+    .direct-contacts {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .direct-item {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .direct-icon {
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 7px;
+      background: rgba(201,168,76,.1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .direct-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; }
+    .direct-label { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 4px; }
+    .direct-value { font-size: .82rem; color: rgba(255,255,255,.7); font-weight: 500; }
+    .direct-value a { color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
+    .direct-value a:hover { color: var(--gold); }
+
+    /* ── RIGHT PANEL: IMAGE ── */
+    .contact-right {
+      position: sticky; top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .contact-right img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: saturate(.65) brightness(.82);
+      transition: filter 1.4s ease;
+    }
+    .contact-right:hover img { filter: saturate(.9) brightness(.9); }
+    .contact-right-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,22,40,.55) 0%, transparent 45%);
+    }
+
+    /* Property card floating bottom-right of image */
+    .contact-property-preview {
+      position: absolute; bottom: 40px; right: 40px;
+      background: rgba(10,22,40,.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 20px 22px;
+      max-width: 280px;
+    }
+    .cpp-label {
+      font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cpp-label::before { content: ''; display: block; width: 16px; height: 1px; background: var(--gold); opacity: .5; }
+    .cpp-stat { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .cpp-stat:last-child { margin-bottom: 0; }
+    .cpp-stat-k { font-size: .72rem; color: rgba(255,255,255,.38); }
+    .cpp-stat-v { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.8); }
+    .cpp-divider { border: none; border-top: 1px solid rgba(255,255,255,.07); margin: 12px 0; }
+    .cpp-cta {
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); display: flex; align-items: center; gap: 6px; cursor: pointer;
+      transition: gap .2s;
+    }
+    .cpp-cta:hover { gap: 10px; }
+    .cpp-cta svg { width: 12px; height: 12px; stroke: var(--gold); fill: none; }
+
+    /* Office carousel strip at top of image */
+    .office-strip {
+      position: absolute; top: 88px; right: 0; left: 0;
+      display: flex; gap: 10px; padding: 0 32px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .office-strip::-webkit-scrollbar { display: none; }
+    .office-thumb {
+      flex-shrink: 0; border-radius: 8px; overflow: hidden;
+      width: 100px; height: 70px;
+      border: 2px solid transparent;
+      cursor: pointer; transition: border-color .2s, transform .2s;
+    }
+    .office-thumb:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .office-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── OFFICES SECTION ── */
+    .offices-section {
+      background: var(--ivory);
+      padding: 88px 0 80px;
+    }
+    .offices-inner { max-width: 1240px; margin: 0 auto; padding: 0 56px; }
+    .offices-head { margin-bottom: 48px; }
+    .offices-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .offices-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700; color: var(--navy); line-height: 1.2;
+    }
+    .offices-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .office-card {
+      background: var(--white); border-radius: 12px;
+      padding: 28px 24px;
+      border: 1px solid var(--ivory2);
+      transition: box-shadow .3s, transform .25s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .office-card:hover { box-shadow: 0 8px 32px rgba(10,22,40,.1); transform: translateY(-3px); border-color: rgba(201,168,76,.2); }
+    .office-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .office-card:hover::after { transform: scaleX(1); }
+    .office-flag {
+      font-size: 1.5rem; margin-bottom: 14px; display: block;
+    }
+    .office-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 4px;
+    }
+    .office-address { font-size: .78rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+    .office-detail {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .75rem; color: var(--text); margin-bottom: 6px;
+    }
+    .office-detail svg { width: 13px; height: 13px; stroke: var(--gold); fill: none; flex-shrink: 0; }
+    .office-detail a { color: var(--text); text-decoration: none; transition: color .2s; }
+    .office-detail a:hover { color: var(--gold); }
+    .office-hq-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(201,168,76,.1); color: var(--gold);
+      padding: 3px 10px; border-radius: 3px; margin-top: 8px;
+    }
+
+    /* ── FAQ SECTION ── */
+    .faq-section {
+      background: var(--white);
+      padding: 80px 0;
+      border-top: 1px solid var(--ivory2);
+    }
+    .faq-inner {
+      max-width: 1240px; margin: 0 auto; padding: 0 56px;
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 80px;
+    }
+    .faq-left .offices-eyebrow { margin-bottom: 12px; }
+    .faq-left .offices-title { margin-bottom: 16px; }
+    .faq-left p { font-size: .88rem; line-height: 1.7; color: var(--text); }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--ivory2);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--ivory2); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 0; cursor: pointer;
+      font-size: .92rem; font-weight: 600; color: var(--navy);
+      user-select: none;
+    }
+    .faq-q svg {
+      width: 18px; height: 18px; stroke: var(--muted); fill: none;
+      flex-shrink: 0; transition: transform .25s;
+    }
+    .faq-item.open .faq-q svg { transform: rotate(45deg); stroke: var(--gold); }
+    .faq-item.open .faq-q { color: var(--gold); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .3s ease;
+      font-size: .87rem; line-height: 1.72; color: var(--text);
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+
+    /* ── FOOTER ── */
+    footer { background: #060E1A; padding: 40px 56px 28px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand p { font-size: .84rem; line-height: 1.75; color: rgba(255,255,255,.38); margin-top: 14px; max-width: 240px; }
+    .footer-col h4 { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: .83rem; color: rgba(255,255,255,.38); text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: .77rem; color: rgba(255,255,255,.28); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: .77rem; color: rgba(255,255,255,.25); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--navy2); color: var(--white);
+      padding: 13px 24px; border-radius: 8px;
+      font-size: .85rem; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,.3);
+      display: flex; align-items: center; gap: 10px;
+      z-index: 999; transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .contact-wrap { grid-template-columns: 500px 1fr; }
+      .offices-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 860px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .contact-right { display: none; }
+      .contact-left { padding: 100px 28px 56px; }
+      .offices-section { padding: 60px 0 56px; }
+      .offices-inner { padding: 0 24px; }
+      .offices-grid { grid-template-columns: repeat(2, 1fr); }
+      .faq-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+      footer { padding: 32px 24px 20px; }
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
+      .direct-contacts { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .price-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .offices-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+    <span class="nav-logo-text">Prestige<span>Estates</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="agents.html">Agents</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="listings.html" class="btn-ghost-sm">Browse</a>
+    <a href="listings.html" class="btn-gold-sm">View Listings</a>
+  </div>
+</nav>
+
+<!-- MAIN SPLIT -->
+<div class="contact-wrap">
+
+  <!-- LEFT: FORM PANEL -->
+  <div class="contact-left">
+
+    <div class="contact-breadcrumb">
+      <a href="index.html">Home</a>
+      <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Contact</span>
+    </div>
+
+    <div class="contact-eyebrow">Get in Touch</div>
+    <h1 class="contact-title">Let's Find Your<br><em>Perfect Match</em></h1>
+    <p class="contact-sub">Tell us what you're looking for. A senior advisor will respond within two business hours — usually much faster.</p>
+
+    <!-- Intent Tabs -->
+    <div class="intent-tabs">
+      <button class="itab active" onclick="switchIntent(this,'buy')">I want to Buy</button>
+      <button class="itab" onclick="switchIntent(this,'sell')">I want to Sell</button>
+      <button class="itab" onclick="switchIntent(this,'rent')">I want to Rent</button>
+      <button class="itab" onclick="switchIntent(this,'general')">General Enquiry</button>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form" id="contactForm">
+
+      <!-- BUY -->
+      <div class="form-panel active" id="panel-buy">
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">First Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="James" id="buy-fname" />
+            <span class="field-error" id="buy-fname-err">Please enter your first name</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Last Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Carter" id="buy-lname" />
+            <span class="field-error" id="buy-lname-err">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Email <span class="req">*</span></label>
+            <input class="field-input" type="email" placeholder="james@email.com" id="buy-email" />
+            <span class="field-error" id="buy-email-err">Please enter a valid email</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Phone</label>
+            <input class="field-input" type="tel" placeholder="+1 (310) 000-0000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Property Type <span class="req">*</span></label>
+            <select class="field-select" id="buy-type">
+              <option value="">Select type…</option>
+              <option>House</option>
+              <option>Apartment / Condo</option>
+              <option>Villa</option>
+              <option>Penthouse</option>
+              <option>Commercial</option>
+              <option>Not sure yet</option>
+            </select>
+            <span class="field-error" id="buy-type-err">Please select a property type</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Preferred City</label>
+            <input class="field-input" type="text" placeholder="e.g. Malibu, Beverly Hills…" />
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="field-wrap">
+            <label class="field-label">Min Budget ($)</label>
+            <input class="field-input" type="number" placeholder="500,000" />
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Max Budget ($)</label>
+            <input class="field-input" type="number" placeholder="2,500,000" />
+          </div>
+        </div>
+        <div class="form-row full" style="margin-bottom:14px">
+          <div class="field-wrap">
+            <label class="field-label">Preferred Contact Time</label>
+            <div class="time-chips">
+              <button type="button" class="time-chip active" onclick="toggleChip(this)">Morning</button>
+              <button type="button" class="time-chip" onclick="toggleChip(this)">Afternoon</button>
+              <button type="button" class="time-chip" onclick="toggleChip(this)">Evening</button>
+              <button type="button" class="time-chip" onclick="toggleChip(this)">Anytime</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-wrap">
+            <label class="field-label">Tell Us More</label>
+            <textarea class="field-textarea" placeholder="Number of bedrooms, must-have features, timeline for purchase…"></textarea>
+          </div>
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" id="buy-consent" />
+          <span class="consent-text">I agree to be contacted by Prestige Estates regarding this enquiry. View our <a href="#">Privacy Policy</a>.</span>
+        </label>
+        <span class="field-error" id="buy-consent-err">Please accept to continue</span>
+        <button class="submit-btn" onclick="submitForm('buy')">
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send My Enquiry
+        </button>
+      </div>
+
+      <!-- SELL -->
+      <div class="form-panel" id="panel-sell">
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">First Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Sophia" id="sell-fname" />
+            <span class="field-error" id="sell-fname-err">Please enter your first name</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Last Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Lin" id="sell-lname" />
+            <span class="field-error" id="sell-lname-err">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Email <span class="req">*</span></label>
+            <input class="field-input" type="email" placeholder="sophia@email.com" id="sell-email" />
+            <span class="field-error" id="sell-email-err">Please enter a valid email</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Phone</label>
+            <input class="field-input" type="tel" placeholder="+1 (212) 000-0000" />
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-wrap">
+            <label class="field-label">Property Address <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Full address of the property you wish to sell" id="sell-addr" />
+            <span class="field-error" id="sell-addr-err">Please enter the property address</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Property Type</label>
+            <select class="field-select">
+              <option value="">Select type…</option>
+              <option>House</option>
+              <option>Apartment / Condo</option>
+              <option>Villa</option>
+              <option>Penthouse</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Your Estimated Value</label>
+            <input class="field-input" type="text" placeholder="e.g. $2,000,000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Bedrooms</label>
+            <select class="field-select">
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6+</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Timeline to Sell</label>
+            <select class="field-select">
+              <option>ASAP</option>
+              <option>Within 3 months</option>
+              <option>3–6 months</option>
+              <option>6–12 months</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-wrap">
+            <label class="field-label">Anything we should know?</label>
+            <textarea class="field-textarea" placeholder="Unique features, recent renovations, reason for selling…"></textarea>
+          </div>
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" id="sell-consent" />
+          <span class="consent-text">I agree to be contacted by Prestige Estates regarding this enquiry. View our <a href="#">Privacy Policy</a>.</span>
+        </label>
+        <span class="field-error" id="sell-consent-err">Please accept to continue</span>
+        <button class="submit-btn" onclick="submitForm('sell')">
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Request a Valuation
+        </button>
+      </div>
+
+      <!-- RENT -->
+      <div class="form-panel" id="panel-rent">
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">First Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Marcus" id="rent-fname" />
+            <span class="field-error" id="rent-fname-err">Please enter your first name</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Last Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Williams" id="rent-lname" />
+            <span class="field-error" id="rent-lname-err">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Email <span class="req">*</span></label>
+            <input class="field-input" type="email" placeholder="marcus@email.com" id="rent-email" />
+            <span class="field-error" id="rent-email-err">Please enter a valid email</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Phone</label>
+            <input class="field-input" type="tel" placeholder="+1 (305) 000-0000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Preferred City</label>
+            <input class="field-input" type="text" placeholder="e.g. Miami, West Hollywood…" />
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Move-in Date</label>
+            <input class="field-input" type="date" />
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="field-wrap">
+            <label class="field-label">Min Monthly Budget ($)</label>
+            <input class="field-input" type="number" placeholder="3,000" />
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Max Monthly Budget ($)</label>
+            <input class="field-input" type="number" placeholder="15,000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Bedrooms Needed</label>
+            <select class="field-select">
+              <option>Studio</option><option>1</option><option>2</option>
+              <option>3</option><option>4+</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Lease Length</label>
+            <select class="field-select">
+              <option>Short-term (&lt; 6 months)</option>
+              <option>6 months</option>
+              <option>12 months</option>
+              <option>18+ months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-wrap">
+            <label class="field-label">Additional Requirements</label>
+            <textarea class="field-textarea" placeholder="Pet-friendly, parking, gym access, furnished preference…"></textarea>
+          </div>
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" id="rent-consent" />
+          <span class="consent-text">I agree to be contacted by Prestige Estates regarding this enquiry. View our <a href="#">Privacy Policy</a>.</span>
+        </label>
+        <span class="field-error" id="rent-consent-err">Please accept to continue</span>
+        <button class="submit-btn" onclick="submitForm('rent')">
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Find Me a Rental
+        </button>
+      </div>
+
+      <!-- GENERAL -->
+      <div class="form-panel" id="panel-general">
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">First Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Your name" id="gen-fname" />
+            <span class="field-error" id="gen-fname-err">Please enter your first name</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Last Name <span class="req">*</span></label>
+            <input class="field-input" type="text" placeholder="Last name" id="gen-lname" />
+            <span class="field-error" id="gen-lname-err">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-wrap">
+            <label class="field-label">Email <span class="req">*</span></label>
+            <input class="field-input" type="email" placeholder="your@email.com" id="gen-email" />
+            <span class="field-error" id="gen-email-err">Please enter a valid email</span>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Phone</label>
+            <input class="field-input" type="tel" placeholder="+1 000-000-0000" />
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-wrap">
+            <label class="field-label">Subject</label>
+            <select class="field-select">
+              <option>Career / Joining the team</option>
+              <option>Media &amp; Press</option>
+              <option>Partnership enquiry</option>
+              <option>Agent referral</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field-wrap">
+            <label class="field-label">Message <span class="req">*</span></label>
+            <textarea class="field-textarea" style="min-height:140px" placeholder="Tell us how we can help you…" id="gen-msg"></textarea>
+            <span class="field-error" id="gen-msg-err">Please enter your message</span>
+          </div>
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" id="gen-consent" />
+          <span class="consent-text">I agree to be contacted by Prestige Estates regarding this enquiry. View our <a href="#">Privacy Policy</a>.</span>
+        </label>
+        <span class="field-error" id="gen-consent-err">Please accept to continue</span>
+        <button class="submit-btn" onclick="submitForm('gen')">
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="success-title">Message Received</div>
+        <p class="success-sub">Thank you — a senior advisor will be in touch within two business hours. Check your inbox for a confirmation.</p>
+        <button class="success-reset" onclick="resetForm()">Send another message</button>
+      </div>
+
+    </div><!-- /contact-form -->
+
+    <!-- Direct Contacts -->
+    <div class="direct-contacts">
+      <div class="direct-item">
+        <div class="direct-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <div class="direct-label">Main Line</div>
+          <div class="direct-value"><a href="tel:+13105550100">+1 (310) 555-0100</a></div>
+        </div>
+      </div>
+      <div class="direct-item">
+        <div class="direct-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <div class="direct-label">Email Us</div>
+          <div class="direct-value"><a href="mailto:hello@prestigeestates.com">hello@prestigeestates.com</a></div>
+        </div>
+      </div>
+      <div class="direct-item">
+        <div class="direct-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="direct-label">Office Hours</div>
+          <div class="direct-value">Mon–Sat · 8 AM – 7 PM PT</div>
+        </div>
+      </div>
+      <div class="direct-item">
+        <div class="direct-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div>
+          <div class="direct-label">Live Chat</div>
+          <div class="direct-value"><a href="#" onclick="showToast('Live chat connecting…'); return false;">Start a conversation</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /contact-left -->
+
+  <!-- RIGHT: IMAGE PANEL -->
+  <div class="contact-right">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=85" alt="Luxury property" id="heroImg" />
+    <div class="contact-right-overlay"></div>
+
+    <!-- Office image thumbs -->
+    <div class="office-strip">
+      <div class="office-thumb" onclick="changeHeroImg('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=85')">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=200&q=70" alt="LA" />
+      </div>
+      <div class="office-thumb" onclick="changeHeroImg('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1400&q=85')">
+        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=200&q=70" alt="NY" />
+      </div>
+      <div class="office-thumb" onclick="changeHeroImg('https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1400&q=85')">
+        <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=200&q=70" alt="Miami" />
+      </div>
+      <div class="office-thumb" onclick="changeHeroImg('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1400&q=85')">
+        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=200&q=70" alt="SF" />
+      </div>
+      <div class="office-thumb" onclick="changeHeroImg('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=85')">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=200&q=70" alt="Villa" />
+      </div>
+    </div>
+
+    <!-- Floating property card -->
+    <div class="contact-property-preview">
+      <div class="cpp-label">Current Market Snapshot</div>
+      <div class="cpp-stat">
+        <span class="cpp-stat-k">Avg. Luxury List Price</span>
+        <span class="cpp-stat-v">$3.2M</span>
+      </div>
+      <div class="cpp-stat">
+        <span class="cpp-stat-k">Active Listings</span>
+        <span class="cpp-stat-v">12,400+</span>
+      </div>
+      <div class="cpp-stat">
+        <span class="cpp-stat-k">Avg. Days on Market</span>
+        <span class="cpp-stat-v">18 days</span>
+      </div>
+      <div class="cpp-stat">
+        <span class="cpp-stat-k">YoY Price Change</span>
+        <span class="cpp-stat-v" style="color:var(--green)">+4.1%</span>
+      </div>
+      <div class="cpp-divider"></div>
+      <div class="cpp-cta" onclick="window.location='listings.html'">
+        Browse all listings
+        <svg viewBox="0 0 24 24" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /contact-wrap -->
+
+<!-- OFFICES SECTION -->
+<div class="offices-section">
+  <div class="offices-inner">
+    <div class="offices-head">
+      <div class="offices-eyebrow">Find Us</div>
+      <h2 class="offices-title">Our Offices</h2>
+    </div>
+    <div class="offices-grid">
+      <div class="office-card">
+        <span class="office-flag">🏙️</span>
+        <div class="office-city">Los Angeles</div>
+        <div class="office-address">9200 Wilshire Boulevard, Suite 400<br>Beverly Hills, CA 90212</div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72"/></svg>
+          <a href="tel:+13105550100">+1 (310) 555-0100</a>
+        </div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Mon–Sat, 8 AM – 7 PM PT
+        </div>
+        <span class="office-hq-badge">⭐ Headquarters</span>
+      </div>
+      <div class="office-card">
+        <span class="office-flag">🗽</span>
+        <div class="office-city">New York</div>
+        <div class="office-address">375 Hudson Street, 14th Floor<br>Tribeca, New York, NY 10014</div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72"/></svg>
+          <a href="tel:+12125550200">+1 (212) 555-0200</a>
+        </div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Mon–Sat, 8 AM – 7 PM ET
+        </div>
+      </div>
+      <div class="office-card">
+        <span class="office-flag">🌴</span>
+        <div class="office-city">Miami</div>
+        <div class="office-address">1221 Brickell Avenue, Suite 900<br>Brickell, Miami, FL 33131</div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72"/></svg>
+          <a href="tel:+13055550300">+1 (305) 555-0300</a>
+        </div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Mon–Sat, 8 AM – 7 PM ET
+        </div>
+      </div>
+      <div class="office-card">
+        <span class="office-flag">🌉</span>
+        <div class="office-city">San Francisco</div>
+        <div class="office-address">101 California Street, Suite 2800<br>Financial District, SF, CA 94111</div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72"/></svg>
+          <a href="tel:+14155550400">+1 (415) 555-0400</a>
+        </div>
+        <div class="office-detail">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Mon–Sat, 8 AM – 7 PM PT
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-left">
+      <div class="offices-eyebrow">Common Questions</div>
+      <h2 class="offices-title" style="margin-bottom:14px">We've Heard<br>These Before</h2>
+      <p>Can't find your answer here? Call us on <strong>+1 (310) 555-0100</strong> or use the form above — we typically respond within two hours.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How quickly will I hear back after submitting an enquiry?
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a">Within two business hours during office hours (Mon–Sat, 8 AM – 7 PM in your time zone). For urgent matters, call our main line directly — a senior advisor answers every call, not a call centre.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Is there a fee to work with a Prestige agent as a buyer?
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a">No. As a buyer, you pay nothing to work with a Prestige agent — the seller's commission covers all buyer representation fees. You get a senior advisor, full market access, and our complete support at zero cost.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How does your property valuation process work?
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a">We start with a free desktop valuation based on recent comparables — that typically takes 24 hours. If you want a full appraisal, a senior agent visits in person and produces a detailed market analysis report. Both are completely free of charge with no obligation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Can you help with properties outside the US?
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a">We currently operate across 14 US markets. For international properties, we have trusted referral partners in London, Dubai, Monaco, and the Côte d'Azur. Contact us and we'll connect you with the right team.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How do I list my property with Prestige?
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a">Use the "I want to Sell" form above or call your nearest office. We'll arrange a free, no-obligation consultation. If we take on your listing, you'll receive professional photography, 3D virtual tour production, architectural floorplans, and a full digital and print marketing campaign — all included.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do you work with investors looking for portfolio acquisitions?
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq-a">Yes — we have a dedicated Investment Advisory division headed by Marcus Chen and Tyler Brooks. Whether you're building a residential portfolio, acquiring commercial assets, or exploring off-market opportunities, we can assist. Use the "General Enquiry" tab to reach the right team.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+          <span class="nav-logo-text">Prestige<span>Estates</span></span>
+        </a>
+        <p>Premium real estate, personal service, proven results since 2006.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <ul>
+          <li><a href="listings.html">Buy a Home</a></li>
+          <li><a href="listings.html">Rent a Property</a></li>
+          <li><a href="listings.html">New Developments</a></li>
+          <li><a href="listings.html">Commercial Space</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="agents.html">Our Agents</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Market Reports</a></li>
+          <li><a href="#">Buyer's Guide</a></li>
+          <li><a href="#">Seller's Guide</a></li>
+          <li><a href="#">Investment Tips</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Prestige Estates. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Cookie Settings</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<script>
+  // ── Intent tab switching ──
+  function switchIntent(el, id) {
+    document.querySelectorAll('.itab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    const panel = document.getElementById('panel-' + id);
+    if (panel) {
+      panel.classList.add('active');
+      // Animate panel in
+      panel.style.opacity = '0'; panel.style.transform = 'translateY(10px)';
+      requestAnimationFrame(() => {
+        panel.style.transition = 'opacity .3s ease, transform .3s ease';
+        panel.style.opacity = '1'; panel.style.transform = 'translateY(0)';
+      });
+    }
+    // Hide success if switching tabs
+    document.getElementById('formSuccess').classList.remove('show');
+  }
+
+  // ── Time chip toggle ──
+  function toggleChip(el) {
+    el.classList.toggle('active');
+  }
+
+  // ── Form validation + submit ──
+  function submitForm(intent) {
+    let valid = true;
+    // Name fields
+    const fId = intent === 'gen' ? 'gen' : intent;
+    const fname = document.getElementById(fId + '-fname');
+    const lname = document.getElementById(fId + '-lname');
+    const email = document.getElementById(fId + '-email');
+    const consent = document.getElementById(fId + '-consent');
+
+    const clearError = (el, errId) => { el.classList.remove('error'); document.getElementById(errId).classList.remove('show'); };
+    const setError   = (el, errId) => { el.classList.add('error'); document.getElementById(errId).classList.add('show'); valid = false; };
+
+    clearError(fname, fId + '-fname-err');
+    clearError(lname, fId + '-lname-err');
+    clearError(email, fId + '-email-err');
+
+    if (!fname.value.trim()) setError(fname, fId + '-fname-err');
+    if (!lname.value.trim()) setError(lname, fId + '-lname-err');
+    if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) setError(email, fId + '-email-err');
+
+    // Type select for buy
+    if (intent === 'buy') {
+      const type = document.getElementById('buy-type');
+      clearError(type, 'buy-type-err');
+      if (!type.value) setError(type, 'buy-type-err');
+    }
+    // Address for sell
+    if (intent === 'sell') {
+      const addr = document.getElementById('sell-addr');
+      clearError(addr, 'sell-addr-err');
+      if (!addr.value.trim()) setError(addr, 'sell-addr-err');
+    }
+    // Message for general
+    if (intent === 'gen') {
+      const msg = document.getElementById('gen-msg');
+      clearError(msg, 'gen-msg-err');
+      if (!msg.value.trim()) setError(msg, 'gen-msg-err');
+    }
+
+    // Consent
+    const consentErr = document.getElementById(fId + '-consent-err');
+    consentErr.classList.remove('show');
+    if (!consent.checked) { consentErr.classList.add('show'); valid = false; }
+
+    if (!valid) return;
+
+    // Simulate submit
+    const btn = document.querySelector('#panel-' + (intent === 'gen' ? 'general' : intent) + ' .submit-btn, #panel-buy .submit-btn, #panel-sell .submit-btn, #panel-rent .submit-btn, #panel-general .submit-btn');
+    const activePanel = document.querySelector('.form-panel.active');
+    const activeBtn = activePanel.querySelector('.submit-btn');
+    activeBtn.classList.add('loading');
+    activeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--navy)" fill="none" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Sending…';
+
+    setTimeout(() => {
+      activeBtn.classList.remove('loading');
+      activeBtn.innerHTML = '<svg viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send My Enquiry';
+      activePanel.classList.remove('active');
+      document.getElementById('formSuccess').classList.add('show');
+    }, 1600);
+  }
+
+  function resetForm() {
+    document.getElementById('formSuccess').classList.remove('show');
+    document.getElementById('panel-buy').classList.add('active');
+    document.querySelectorAll('.itab').forEach((t, i) => t.classList.toggle('active', i === 0));
+    document.querySelectorAll('.field-input, .field-select, .field-textarea').forEach(el => { el.value = ''; el.classList.remove('error'); });
+    document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+    document.querySelectorAll('.time-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Hero image switcher ──
+  function changeHeroImg(src) {
+    const img = document.getElementById('heroImg');
+    img.style.opacity = '0';
+    img.style.transition = 'opacity .4s ease';
+    setTimeout(() => {
+      img.src = src;
+      img.style.opacity = '1';
+    }, 350);
+  }
+
+  // ── Toast ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+</script>
+</body>
+</html>

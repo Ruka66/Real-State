@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Agents — Prestige Estates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0A1628;
+      --navy2:    #112240;
+      --ivory:    #F8F4EE;
+      --ivory2:   #EDE8DF;
+      --ivory3:   #E2DDD4;
+      --gold:     #C9A84C;
+      --gold2:    #E8C96A;
+      --sage:     #8FA88E;
+      --charcoal: #2D3748;
+      --text:     #4A5568;
+      --muted:    #718096;
+      --white:    #FFFFFF;
+      --green:    #38A169;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 68px;
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,.22);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { width: 34px; height: 34px; background: var(--gold); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-icon svg { width: 18px; height: 18px; fill: var(--navy); }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 700; color: var(--white); }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: .82rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.72); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost-sm { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--white); text-decoration: none; padding: 8px 18px; border: 1.5px solid rgba(255,255,255,.3); border-radius: 4px; transition: border-color .2s, color .2s; }
+    .btn-ghost-sm:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold-sm { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--gold); text-decoration: none; padding: 8px 20px; border-radius: 4px; transition: background .2s; }
+    .btn-gold-sm:hover { background: var(--gold2); }
+
+    /* ── HERO ── */
+    .agents-hero {
+      margin-top: 68px;
+      background: var(--navy);
+      padding: 72px 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .agents-hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 560px; height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .agents-hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(143,168,142,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1240px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .75rem; color: rgba(255,255,255,.4); margin-bottom: 32px;
+    }
+    .breadcrumb a { color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb svg { width: 10px; height: 10px; stroke: rgba(255,255,255,.25); fill: none; }
+
+    .hero-top {
+      display: grid; grid-template-columns: 1fr auto; gap: 48px;
+      align-items: flex-end; margin-bottom: 48px;
+    }
+    .hero-eyebrow {
+      font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); opacity: .5; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 700; line-height: 1.1; color: var(--white);
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem; font-weight: 300; line-height: 1.7;
+      color: rgba(255,255,255,.55); max-width: 480px; margin-top: 16px;
+    }
+    .hero-stats-col {
+      display: flex; flex-direction: column; gap: 20px;
+      padding-bottom: 4px;
+    }
+    .hstat-mini {
+      text-align: right;
+    }
+    .hstat-mini-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .hstat-mini-label {
+      font-size: .7rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: 4px;
+    }
+
+    /* Search / filter strip */
+    .hero-filter-strip {
+      background: rgba(255,255,255,.06);
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-radius: 0;
+      padding: 22px 0;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .filter-search {
+      flex: 1; min-width: 200px;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.08);
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 8px; padding: 11px 16px;
+      transition: border-color .2s;
+    }
+    .filter-search:focus-within { border-color: var(--gold); }
+    .filter-search svg { width: 16px; height: 16px; stroke: rgba(255,255,255,.4); fill: none; flex-shrink: 0; }
+    .filter-search input {
+      border: none; outline: none; background: transparent;
+      font-family: 'Inter', sans-serif; font-size: .88rem;
+      color: var(--white); width: 100%;
+    }
+    .filter-search input::placeholder { color: rgba(255,255,255,.35); }
+    .filter-pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fpill {
+      font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      padding: 9px 18px; border-radius: 20px;
+      border: 1.5px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.6); background: none; cursor: pointer;
+      transition: all .2s;
+    }
+    .fpill:hover { border-color: rgba(201,168,76,.5); color: var(--gold); }
+    .fpill.active { border-color: var(--gold); color: var(--navy); background: var(--gold); }
+    .filter-sort {
+      display: flex; align-items: center; gap: 8px;
+      margin-left: auto;
+    }
+    .filter-sort label { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.38); white-space: nowrap; }
+    .filter-sort select {
+      background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.14);
+      border-radius: 6px; padding: 9px 30px 9px 12px;
+      font-family: 'Inter', sans-serif; font-size: .82rem; color: rgba(255,255,255,.7);
+      outline: none; appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      transition: border-color .2s;
+    }
+    .filter-sort select:focus { border-color: var(--gold); }
+    .results-label {
+      font-size: .78rem; color: rgba(255,255,255,.4); font-weight: 500;
+      padding-top: 2px; white-space: nowrap;
+    }
+    .results-label strong { color: rgba(255,255,255,.7); }
+
+    /* ── MAIN CONTENT ── */
+    .agents-body {
+      max-width: 1240px; margin: 0 auto;
+      padding: 56px 48px 88px;
+    }
+
+    /* ── FEATURED AGENT (TOP PICK) ── */
+    .featured-agent {
+      display: grid; grid-template-columns: 380px 1fr;
+      gap: 0;
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(10,22,40,.1);
+      margin-bottom: 56px;
+      border: 1px solid var(--ivory2);
+      position: relative;
+    }
+    .featured-agent::before {
+      content: 'Agent of the Year';
+      position: absolute; top: 20px; left: 20px; z-index: 5;
+      background: var(--gold); color: var(--navy);
+      font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 4px;
+    }
+    .fa-photo {
+      position: relative; overflow: hidden;
+    }
+    .fa-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: top center;
+      filter: saturate(.85);
+      transition: filter .4s, transform .5s;
+    }
+    .featured-agent:hover .fa-photo img { filter: saturate(1); transform: scale(1.03); }
+    .fa-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, rgba(248,244,238,.12) 100%);
+    }
+    .fa-body {
+      padding: 44px 48px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .fa-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .fa-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 4px;
+    }
+    .fa-title {
+      font-size: .88rem; color: var(--muted); margin-bottom: 20px;
+    }
+    .fa-rating {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    }
+    .fa-stars { color: var(--gold); font-size: .9rem; letter-spacing: 2px; }
+    .fa-rating-text { font-size: .82rem; color: var(--text); }
+    .fa-bio {
+      font-size: .9rem; line-height: 1.78; color: var(--text);
+      margin-bottom: 28px; max-width: 480px;
+    }
+    .fa-stats {
+      display: flex; gap: 32px; margin-bottom: 32px;
+    }
+    .fa-stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--navy);
+    }
+    .fa-stat-key {
+      font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin-top: 3px;
+    }
+    .fa-specialties {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px;
+    }
+    .specialty-tag {
+      font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      padding: 5px 13px; border-radius: 3px;
+      background: var(--ivory); border: 1px solid var(--ivory3);
+      color: var(--text);
+    }
+    .fa-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-navy {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 6px; padding: 12px 24px;
+      cursor: pointer; text-decoration: none; transition: background .2s;
+    }
+    .btn-navy:hover { background: var(--navy2); }
+    .btn-navy svg { width: 15px; height: 15px; stroke: currentColor; fill: none; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      background: transparent; color: var(--charcoal);
+      border: 1.5px solid var(--ivory3); border-radius: 6px; padding: 11px 22px;
+      cursor: pointer; text-decoration: none; transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-outline svg { width: 15px; height: 15px; stroke: currentColor; fill: none; }
+
+    /* ── AGENTS SECTION HEADER ── */
+    .agents-section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 32px; gap: 20px; flex-wrap: wrap;
+    }
+    .section-label {
+      font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700; color: var(--navy); line-height: 1.2;
+    }
+
+    /* ── AGENT GRID ── */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Agent Card — full image with clean styling */
+    .agent-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--ivory2);
+      box-shadow: 0 2px 14px rgba(10,22,40,.06);
+      transition: box-shadow .3s, transform .25s;
+      position: relative;
+    }
+    .agent-card:hover { box-shadow: 0 12px 40px rgba(10,22,40,.13); transform: translateY(-5px); }
+
+    /* Photo area — full image, no clip */
+    .ac-photo-wrap {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background: var(--navy2);
+    }
+    .ac-photo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      filter: saturate(.75);
+      transition: filter .4s, transform .5s;
+      display: block;
+    }
+    .agent-card:hover .ac-photo-wrap img { filter: saturate(1); transform: scale(1.06); }
+
+    /* Gold accent bar on hover */
+    .ac-photo-wrap::before {
+      content: '';
+      position: absolute; top: 0; left: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform .3s;
+      z-index: 2;
+    }
+    .agent-card:hover .ac-photo-wrap::before { transform: scaleY(1); }
+
+    /* Status badge */
+    .ac-status {
+      position: absolute; top: 14px; right: 14px; z-index: 3;
+      font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .ac-status.available { background: rgba(56,161,105,.15); color: var(--green); border: 1px solid rgba(56,161,105,.25); }
+    .ac-status.busy { background: rgba(201,168,76,.15); color: #a87d20; border: 1px solid rgba(201,168,76,.3); }
+
+    .ac-body { padding: 18px 22px 22px; }
+    .ac-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin-bottom: 3px;
+    }
+    .ac-title { font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+
+    .ac-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .ac-stars { color: var(--gold); font-size: .75rem; letter-spacing: 1px; }
+    .ac-reviews { font-size: .72rem; color: var(--muted); }
+
+    .ac-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--ivory2); border-radius: 8px; overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .ac-stat {
+      padding: 10px 8px; text-align: center;
+      border-right: 1px solid var(--ivory2);
+    }
+    .ac-stat:last-child { border-right: none; }
+    .ac-stat-val { font-size: .92rem; font-weight: 700; color: var(--navy); }
+    .ac-stat-key { font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+
+    .ac-specialties { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .ac-spec-tag {
+      font-size: .68rem; font-weight: 500;
+      padding: 4px 10px; border-radius: 3px;
+      background: var(--ivory); border: 1px solid var(--ivory2);
+      color: var(--text);
+    }
+
+    .ac-location { font-size: .75rem; color: var(--muted); margin-bottom: 18px; display: flex; align-items: center; gap: 6px; }
+    .ac-location svg { width: 13px; height: 13px; stroke: var(--gold); fill: none; }
+
+    .ac-btns { display: flex; gap: 8px; }
+    .ac-btn {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      padding: 10px 8px; border-radius: 6px; cursor: pointer; text-decoration: none;
+      border: 1.5px solid var(--ivory3); color: var(--charcoal); background: none;
+      transition: all .2s;
+    }
+    .ac-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; }
+    .ac-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .ac-btn.primary { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .ac-btn.primary:hover { background: var(--navy2); }
+
+    /* ── TEAM STATS BAND ── */
+    .stats-band {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 48px 56px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 56px 0;
+      position: relative; overflow: hidden;
+    }
+    .stats-band::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .sband-stat {
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.07);
+      padding: 0 32px;
+      position: relative; z-index: 1;
+    }
+    .sband-stat:first-child { padding-left: 0; }
+    .sband-stat:last-child { border-right: none; padding-right: 0; }
+    .sband-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .sband-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.4); margin-top: 8px;
+    }
+    .sband-sub { font-size: .78rem; color: rgba(255,255,255,.25); margin-top: 4px; }
+
+    /* ── LOAD MORE ── */
+    .load-more-wrap { text-align: center; margin-top: 48px; }
+    .btn-load-more {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--navy); background: transparent;
+      border: 2px solid var(--navy); border-radius: 6px;
+      padding: 14px 36px; cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-load-more:hover { background: var(--navy); color: var(--white); }
+    .btn-load-more svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+
+    /* ── JOIN BANNER ── */
+    .join-banner {
+      background: var(--ivory2);
+      border-radius: 16px;
+      padding: 56px 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+      margin-top: 56px;
+      border: 1px solid var(--ivory3);
+      position: relative; overflow: hidden;
+    }
+    .join-banner::before {
+      content: '';
+      position: absolute; right: -40px; top: -40px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 70%);
+    }
+    .join-banner-text { position: relative; z-index: 1; }
+    .join-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.25;
+    }
+    .join-banner h2 em { font-style: italic; color: var(--gold); }
+    .join-banner p { font-size: .9rem; color: var(--text); line-height: 1.65; max-width: 480px; }
+    .join-banner-btns { display: flex; gap: 12px; flex-shrink: 0; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    /* ── NO RESULTS ── */
+    .no-results {
+      text-align: center; padding: 80px 20px;
+      display: none; grid-column: 1 / -1;
+    }
+    .no-results.visible { display: block; }
+    .no-results svg { width: 56px; height: 56px; stroke: var(--ivory3); fill: none; margin-bottom: 16px; }
+    .no-results h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+    .no-results p { font-size: .88rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer { background: #060E1A; padding: 36px 48px 24px; }
+    .footer-bottom { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: .8rem; color: rgba(255,255,255,.35); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: .8rem; color: rgba(255,255,255,.3); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── AGENT MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      background: rgba(6,14,26,.82); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 16px;
+      max-width: 720px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    .modal::-webkit-scrollbar { width: 4px; }
+    .modal::-webkit-scrollbar-thumb { background: var(--ivory3); border-radius: 4px; }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--ivory2); border: none; border-radius: 50%;
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 2; transition: background .2s;
+    }
+    .modal-close:hover { background: var(--ivory3); }
+    .modal-close svg { width: 16px; height: 16px; stroke: var(--charcoal); fill: none; }
+    .modal-header {
+      display: grid; grid-template-columns: 200px 1fr;
+      min-height: 200px;
+    }
+    .modal-photo { overflow: hidden; border-radius: 16px 0 0 0; }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .modal-header-body { background: var(--navy); padding: 32px 28px; border-radius: 0 16px 0 0; }
+    .modal-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .modal-title-text { font-size: .82rem; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+    .modal-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .modal-stars { color: var(--gold); font-size: .82rem; letter-spacing: 2px; }
+    .modal-rating-text { font-size: .75rem; color: rgba(255,255,255,.45); }
+    .modal-stats { display: flex; gap: 24px; }
+    .mstat-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+    .mstat-key { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-top: 2px; }
+    .modal-body { padding: 32px 32px 28px; }
+    .modal-section-title { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .modal-bio { font-size: .9rem; line-height: 1.75; color: var(--text); margin-bottom: 24px; }
+    .modal-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--ivory2); border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
+    .modal-spec-row { display: contents; }
+    .modal-spec-cell { padding: 12px 16px; font-size: .84rem; border-bottom: 1px solid var(--ivory2); border-right: 1px solid var(--ivory2); }
+    .modal-spec-cell:nth-child(2n) { border-right: none; }
+    .modal-spec-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .modal-spec-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; }
+    .modal-listings { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; }
+    .modal-listing-thumb { border-radius: 7px; overflow: hidden; height: 90px; cursor: pointer; }
+    .modal-listing-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .modal-listing-thumb:hover img { transform: scale(1.07); }
+    .modal-contact-btns { display: flex; gap: 10px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1050px) {
+      .agents-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-band { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+      .sband-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.07); padding-bottom: 28px; }
+      .sband-stat:nth-child(2n) { border-bottom: none; padding-bottom: 0; }
+      .sband-stat:last-child { border-bottom: none; }
+      .featured-agent { grid-template-columns: 1fr; }
+      .fa-photo { height: 340px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .agents-hero { padding: 48px 20px 0; }
+      .hero-top { grid-template-columns: 1fr; gap: 24px; }
+      .hero-stats-col { flex-direction: row; gap: 28px; }
+      .hstat-mini { text-align: left; }
+      .agents-body { padding: 36px 20px 60px; }
+      .agents-grid { grid-template-columns: 1fr; }
+      .join-banner { flex-direction: column; padding: 36px 28px; }
+      .stats-band { padding: 36px 28px; }
+      .modal-header { grid-template-columns: 1fr; }
+      .modal-photo { height: 220px; border-radius: 16px 16px 0 0; }
+      .modal-header-body { border-radius: 0; }
+      .modal-listings { grid-template-columns: repeat(2,1fr); }
+      footer { padding: 28px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+    <span class="nav-logo-text">Prestige<span>Estates</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html">Properties</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="agents.html" class="active">Agents</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="listings.html" class="btn-ghost-sm">Browse</a>
+    <a href="contact.html" class="btn-gold-sm">List Property</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="agents-hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Our Agents</span>
+    </div>
+
+    <div class="hero-top">
+      <div>
+        <div class="hero-eyebrow">The Prestige Team</div>
+        <h1 class="hero-title">Meet the Experts<br>Who Make It <em>Happen</em></h1>
+        <p class="hero-sub">220+ certified specialists with deep local knowledge, proven negotiation track records, and a shared commitment to exceptional client outcomes.</p>
+      </div>
+      <div class="hero-stats-col">
+        <div class="hstat-mini">
+          <div class="hstat-mini-num">220+</div>
+          <div class="hstat-mini-label">Active Agents</div>
+        </div>
+        <div class="hstat-mini">
+          <div class="hstat-mini-num">$2.4B</div>
+          <div class="hstat-mini-label">Sold in 2024</div>
+        </div>
+        <div class="hstat-mini">
+          <div class="hstat-mini-num">4.9★</div>
+          <div class="hstat-mini-label">Avg. Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-filter-strip">
+      <div class="filter-search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Search by name, city, or speciality…" oninput="filterAgents()" />
+      </div>
+      <div class="filter-pill-group" id="specFilter">
+        <button class="fpill active" onclick="setSpec(this,'all')">All</button>
+        <button class="fpill" onclick="setSpec(this,'Luxury')">Luxury</button>
+        <button class="fpill" onclick="setSpec(this,'Commercial')">Commercial</button>
+        <button class="fpill" onclick="setSpec(this,'Investment')">Investment</button>
+        <button class="fpill" onclick="setSpec(this,'New Dev')">New Dev</button>
+        <button class="fpill" onclick="setSpec(this,'Rentals')">Rentals</button>
+      </div>
+      <div class="filter-sort">
+        <label>Sort</label>
+        <select id="sortSelect" onchange="filterAgents()">
+          <option value="rating">Top Rated</option>
+          <option value="sales">Most Sales</option>
+          <option value="volume">Highest Volume</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div class="results-label">Showing <strong id="agentCount">12</strong> agents</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN BODY -->
+<div class="agents-body">
+
+  <!-- Featured Agent -->
+  <div class="featured-agent" data-name="Jonathan Mercer" data-spec="Luxury Investment">
+    <div class="fa-photo">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=760&q=85" alt="Jonathan Mercer" />
+      <div class="fa-photo-overlay"></div>
+    </div>
+    <div class="fa-body">
+      <div class="fa-eyebrow">Top Producer · Prestige Elite</div>
+      <div class="fa-name">Jonathan Mercer</div>
+      <div class="fa-title">Senior Luxury Property Specialist · Malibu & Beverly Hills</div>
+      <div class="fa-rating">
+        <span class="fa-stars">★★★★★</span>
+        <span class="fa-rating-text">4.9 out of 5 · 142 client reviews</span>
+      </div>
+      <p class="fa-bio">With over $84M in closed transactions across 12 years, Jonathan has earned a reputation as Malibu's most trusted luxury advisor. His background in architecture gives him a rare eye for property value that most agents simply don't have — clients consistently cite his ability to spot both a home's hidden potential and its real structural risks.</p>
+      <div class="fa-stats">
+        <div>
+          <div class="fa-stat-val">$84M</div>
+          <div class="fa-stat-key">Sold Volume</div>
+        </div>
+        <div>
+          <div class="fa-stat-val">218</div>
+          <div class="fa-stat-key">Properties Sold</div>
+        </div>
+        <div>
+          <div class="fa-stat-val">12</div>
+          <div class="fa-stat-key">Years Active</div>
+        </div>
+        <div>
+          <div class="fa-stat-val">97%</div>
+          <div class="fa-stat-key">List-to-Sell</div>
+        </div>
+      </div>
+      <div class="fa-specialties">
+        <span class="specialty-tag">Luxury Estates</span>
+        <span class="specialty-tag">Investment</span>
+        <span class="specialty-tag">Coastal Properties</span>
+        <span class="specialty-tag">Architectural Homes</span>
+        <span class="specialty-tag">Off-Market</span>
+      </div>
+      <div class="fa-btns">
+        <a href="contact.html" class="btn-navy">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Contact Jonathan
+        </a>
+        <button class="btn-outline" onclick="openModal('jonathan')">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Full Profile
+        </button>
+        <button class="btn-outline" onclick="showToast('Listing Jonathan\'s active properties…'); window.location=\'listings.html\'">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          View Listings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Head -->
+  <div class="agents-section-head">
+    <div>
+      <div class="section-label">The Full Team</div>
+      <h2 class="section-title">All Agents</h2>
+    </div>
+  </div>
+
+  <!-- Agent Grid -->
+  <div class="agents-grid" id="agentsGrid">
+
+    <!-- Agent 1 -->
+    <div class="agent-card" data-name="Sofia Reyes" data-spec="Luxury New Dev Rentals" data-rating="4.8" data-sales="94" data-volume="41">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Sofia Reyes" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Sofia Reyes</div>
+        <div class="ac-title">Luxury Residential Specialist</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.8 · 89 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$41M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">94</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">9 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Luxury</span>
+          <span class="ac-spec-tag">New Dev</span>
+          <span class="ac-spec-tag">Rentals</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Beverly Hills & West LA</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('sofia')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 2 -->
+    <div class="agent-card" data-name="Marcus Chen" data-spec="Commercial Investment" data-rating="4.9" data-sales="176" data-volume="72">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80" alt="Marcus Chen" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Marcus Chen</div>
+        <div class="ac-title">Commercial & Investment Director</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.9 · 114 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$72M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">176</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">14 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Commercial</span>
+          <span class="ac-spec-tag">Investment</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Manhattan & Tribeca, NY</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('marcus')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 3 -->
+    <div class="agent-card" data-name="Amara Osei" data-spec="Luxury New Dev" data-rating="4.7" data-sales="62" data-volume="28">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=600&q=80" alt="Amara Osei" />
+        <span class="ac-status busy">◐ In Closing</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Amara Osei</div>
+        <div class="ac-title">New Development Advisor</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.7 · 58 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$28M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">62</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">6 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Luxury</span>
+          <span class="ac-spec-tag">New Dev</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Edgewater & Brickell, Miami</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('amara')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 4 -->
+    <div class="agent-card" data-name="Tyler Brooks" data-spec="Investment Commercial Luxury" data-rating="4.9" data-sales="203" data-volume="96">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80" alt="Tyler Brooks" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Tyler Brooks</div>
+        <div class="ac-title">Principal Broker — West Coast Division</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.9 · 196 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$96M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">203</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">16 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Investment</span>
+          <span class="ac-spec-tag">Commercial</span>
+          <span class="ac-spec-tag">Luxury</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>San Francisco & Palo Alto, CA</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('tyler')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 5 -->
+    <div class="agent-card" data-name="Priya Nair" data-spec="Rentals Luxury" data-rating="4.6" data-sales="48" data-volume="18">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=600&q=80" alt="Priya Nair" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Priya Nair</div>
+        <div class="ac-title">Rental & Relocation Specialist</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★½</span>
+          <span class="ac-reviews">4.6 · 43 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$18M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">48</div><div class="ac-stat-key">Placed</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">4 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Rentals</span>
+          <span class="ac-spec-tag">Luxury</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Chicago & Evanston, IL</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('priya')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 6 -->
+    <div class="agent-card" data-name="Diego Varela" data-spec="Luxury Investment New Dev" data-rating="4.8" data-sales="137" data-volume="58">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Diego Varela" />
+        <span class="ac-status busy">◐ In Closing</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Diego Varela</div>
+        <div class="ac-title">Luxury Estate & Investment Advisor</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.8 · 102 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$58M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">137</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">11 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Luxury</span>
+          <span class="ac-spec-tag">Investment</span>
+          <span class="ac-spec-tag">New Dev</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Miami Beach & Coral Gables, FL</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('diego')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 7 -->
+    <div class="agent-card" data-name="Hannah Walsh" data-spec="Luxury Rentals" data-rating="4.7" data-sales="79" data-volume="33">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=80" alt="Hannah Walsh" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Hannah Walsh</div>
+        <div class="ac-title">Residential Luxury Specialist</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.7 · 71 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$33M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">79</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">7 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Luxury</span>
+          <span class="ac-spec-tag">Rentals</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Hamptons, New York</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('hannah')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 8 -->
+    <div class="agent-card" data-name="Kevin Park" data-spec="Commercial Investment" data-rating="4.8" data-sales="122" data-volume="54">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80" alt="Kevin Park" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Kevin Park</div>
+        <div class="ac-title">Commercial Real Estate Director</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.8 · 88 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$54M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">122</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">10 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">Commercial</span>
+          <span class="ac-spec-tag">Investment</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Downtown LA & Culver City</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('kevin')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 9 -->
+    <div class="agent-card" data-name="Naomi Sinclair" data-spec="New Dev Luxury Investment" data-rating="4.9" data-sales="88" data-volume="46">
+      <div class="ac-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80" alt="Naomi Sinclair" />
+        <span class="ac-status available">● Available</span>
+      </div>
+      <div class="ac-body">
+        <div class="ac-name">Naomi Sinclair</div>
+        <div class="ac-title">Pre-Construction & New Dev Expert</div>
+        <div class="ac-rating">
+          <span class="ac-stars">★★★★★</span>
+          <span class="ac-reviews">4.9 · 76 reviews</span>
+        </div>
+        <div class="ac-stats">
+          <div class="ac-stat"><div class="ac-stat-val">$46M</div><div class="ac-stat-key">Volume</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">88</div><div class="ac-stat-key">Sold</div></div>
+          <div class="ac-stat"><div class="ac-stat-val">8 Yrs</div><div class="ac-stat-key">Exp.</div></div>
+        </div>
+        <div class="ac-specialties">
+          <span class="ac-spec-tag">New Dev</span>
+          <span class="ac-spec-tag">Luxury</span>
+          <span class="ac-spec-tag">Investment</span>
+        </div>
+        <div class="ac-location"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Austin & Dallas, TX</div>
+        <div class="ac-btns">
+          <a href="contact.html" class="ac-btn primary"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Call</a>
+          <button class="ac-btn" onclick="openModal('naomi')"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+          <a href="listings.html" class="ac-btn"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Listings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results Placeholder -->
+    <div class="no-results" id="noResults">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <h3>No agents match your search</h3>
+      <p>Try a different name, city, or speciality filter.</p>
+    </div>
+
+  </div><!-- /agents-grid -->
+
+  <!-- Load More -->
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="showToast('Loading more agents…')">
+      Load More Agents (211 remaining)
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </div>
+
+  <!-- Stats Band -->
+  <div class="stats-band">
+    <div class="sband-stat">
+      <div class="sband-num">220+</div>
+      <div class="sband-label">Certified Agents</div>
+      <div class="sband-sub">Across 14 major US markets</div>
+    </div>
+    <div class="sband-stat">
+      <div class="sband-num">$2.4B</div>
+      <div class="sband-label">Closed in 2024</div>
+      <div class="sband-sub">Combined team volume</div>
+    </div>
+    <div class="sband-stat">
+      <div class="sband-num">4.9★</div>
+      <div class="sband-label">Average Rating</div>
+      <div class="sband-sub">From 8,300+ verified reviews</div>
+    </div>
+    <div class="sband-stat">
+      <div class="sband-num">97%</div>
+      <div class="sband-label">Client Satisfaction</div>
+      <div class="sband-sub">Would recommend to a friend</div>
+    </div>
+  </div>
+
+  <!-- Join Banner -->
+  <div class="join-banner">
+    <div class="join-banner-text">
+      <h2>Are You a Real Estate Professional?<br><em>Join Our Elite Team.</em></h2>
+      <p>Prestige Estates is always looking for exceptional agents to join our network. Benefit from our brand recognition, exclusive listing pipeline, marketing support, and the industry's most generous commission structure.</p>
+    </div>
+    <div class="join-banner-btns">
+      <a href="contact.html" class="btn-navy">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Apply to Join
+      </a>
+      <a href="contact.html" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+
+</div><!-- /agents-body -->
+
+<!-- AGENT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-header">
+      <div class="modal-photo"><img id="modalImg" src="" alt="Agent" /></div>
+      <div class="modal-header-body">
+        <div class="modal-name" id="modalName">Agent Name</div>
+        <div class="modal-title-text" id="modalTitle">Title</div>
+        <div class="modal-rating">
+          <span class="modal-stars" id="modalStars">★★★★★</span>
+          <span class="modal-rating-text" id="modalRating">4.9 · 142 reviews</span>
+        </div>
+        <div class="modal-stats" id="modalStats"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-title">About</div>
+      <p class="modal-bio" id="modalBio"></p>
+      <div class="modal-section-title">Details</div>
+      <div class="modal-specs-grid" id="modalSpecs"></div>
+      <div class="modal-section-title" style="margin-bottom:10px">Recent Listings</div>
+      <div class="modal-listings">
+        <div class="modal-listing-thumb"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=300&q=75" alt="Listing 1" /></div>
+        <div class="modal-listing-thumb"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=300&q=75" alt="Listing 2" /></div>
+        <div class="modal-listing-thumb"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=300&q=75" alt="Listing 3" /></div>
+      </div>
+      <div class="modal-contact-btns">
+        <a href="contact.html" class="btn-navy" style="flex:1;justify-content:center">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 015.5 15.5a19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Schedule a Call
+        </a>
+        <a href="contact.html" class="btn-outline" style="flex:1;justify-content:center">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Send a Message
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:8px;font-size:.85rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;z-index:600;transition:transform .35s cubic-bezier(.34,1.56,.64,1)">
+  <svg viewBox="0 0 24 24" width="16" height="16" stroke="#C9A84C" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2024 Prestige Estates. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Properties</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // ── Agent data for modal ──
+  const agents = {
+    jonathan: {
+      img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80',
+      name: 'Jonathan Mercer', title: 'Senior Luxury Property Specialist',
+      stars: '★★★★★', rating: '4.9 · 142 reviews',
+      stats: [{v:'$84M',k:'Sold Volume'},{v:'218',k:'Properties'},{v:'97%',k:'List-to-Sell'}],
+      bio: 'Jonathan has spent 12 years building an unmatched reputation in the Malibu and Beverly Hills luxury market. His architecture background allows him to assess a property\'s structural and aesthetic value in ways most agents simply cannot. Jonathan has personally overseen transactions totalling over $84M, with an average days-on-market of just 11 — well below the regional average of 34.',
+      specs: [['Location','Malibu & Beverly Hills, CA'],['Languages','English, French'],['License','CA DRE #01982344'],['Years Active','12 Years'],['Avg. Days on Market','11 days'],['List-to-Sale Ratio','97.4%']]
+    },
+    sofia: {
+      img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+      name: 'Sofia Reyes', title: 'Luxury Residential Specialist',
+      stars: '★★★★★', rating: '4.8 · 89 reviews',
+      stats: [{v:'$41M',k:'Sold Volume'},{v:'94',k:'Properties'},{v:'9',k:'Years'}],
+      bio: 'Sofia brings a highly personal approach to luxury residential sales in West Los Angeles. Originally from Barcelona, she combines a European aesthetic sensibility with deep knowledge of the LA market — particularly new developments in Century City, West Hollywood, and Bel-Air. Her buyer clients consistently note how well she listens before ever showing a single property.',
+      specs: [['Location','Beverly Hills & West LA'],['Languages','English, Spanish, Catalan'],['License','CA DRE #02114788'],['Years Active','9 Years'],['Avg. Days on Market','14 days'],['Specialities','New Dev, Rentals, Luxury']]
+    },
+    marcus: {
+      img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80',
+      name: 'Marcus Chen', title: 'Commercial & Investment Director',
+      stars: '★★★★★', rating: '4.9 · 114 reviews',
+      stats: [{v:'$72M',k:'Sold Volume'},{v:'176',k:'Properties'},{v:'14',k:'Years'}],
+      bio: 'Marcus is the go-to agent for institutional and high-net-worth investors seeking commercial properties in New York. A former Goldman Sachs analyst, he applies financial rigour to every transaction — modelling cash flows, cap rates, and exit strategies before advising a single client to proceed. His commercial portfolio spans office lofts in Tribeca, retail in SoHo, and mixed-use developments across Brooklyn.',
+      specs: [['Location','Manhattan & Tribeca, NY'],['Languages','English, Mandarin'],['License','NY RE #4209871'],['Years Active','14 Years'],['Avg. Days on Market','9 days'],['Specialities','Commercial, Investment']]
+    },
+    amara: {
+      img: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=600&q=80',
+      name: 'Amara Osei', title: 'New Development Advisor',
+      stars: '★★★★★', rating: '4.7 · 58 reviews',
+      stats: [{v:'$28M',k:'Sold Volume'},{v:'62',k:'Properties'},{v:'6',k:'Years'}],
+      bio: 'Amara specialises in pre-construction and off-plan sales in Miami\'s most desirable neighbourhoods. Working directly with developers, she gives clients early access to units before public launch — and the ability to select floors, finishes, and configurations that suit their lifestyle. Her insider knowledge of Edgewater and Brickell\'s development pipeline is second to none.',
+      specs: [['Location','Edgewater & Brickell, Miami, FL'],['Languages','English, Twi, French'],['License','FL RE #3401122'],['Years Active','6 Years'],['Avg. Days on Market','N/A (Pre-Con)'],['Specialities','New Dev, Luxury']]
+    },
+    tyler: {
+      img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80',
+      name: 'Tyler Brooks', title: 'Principal Broker — West Coast Division',
+      stars: '★★★★★', rating: '4.9 · 196 reviews',
+      stats: [{v:'$96M',k:'Sold Volume'},{v:'203',k:'Properties'},{v:'16',k:'Years'}],
+      bio: 'As Prestige\'s West Coast Division Principal Broker, Tyler oversees a team of 42 agents while maintaining an active client roster himself. In 16 years he has closed more than $96M in transactions across residential, commercial, and multi-family investment properties. Tyler is especially sought after for off-market deals in Pacific Heights and Atherton — properties that never hit the public listings.',
+      specs: [['Location','San Francisco & Palo Alto, CA'],['Languages','English, Japanese'],['License','CA DRE #00874421'],['Years Active','16 Years'],['Avg. Days on Market','7 days'],['Specialities','Investment, Commercial, Luxury']]
+    },
+    priya: {
+      img: 'https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=400&q=80',
+      name: 'Priya Nair', title: 'Rental & Relocation Specialist',
+      stars: '★★★★½', rating: '4.6 · 43 reviews',
+      stats: [{v:'$18M',k:'Placed Volume'},{v:'48',k:'Clients'},{v:'4',k:'Years'}],
+      bio: 'Priya has built a standout practice helping executives and families relocate to Chicago with minimal friction. She manages the entire process — from long-distance property tours to school district analysis and neighbourhood walk-throughs — so clients arrive feeling at home before they\'ve even unpacked. Her corporate relocation clients include staff from McKinsey, United Airlines, and several major law firms.',
+      specs: [['Location','Chicago & Evanston, IL'],['Languages','English, Hindi, Malayalam'],['License','IL RE #475.191882'],['Years Active','4 Years'],['Avg. Placement Time','8 days'],['Specialities','Rentals, Relocation, Luxury']]
+    },
+    diego: {
+      img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80',
+      name: 'Diego Varela', title: 'Luxury Estate & Investment Advisor',
+      stars: '★★★★★', rating: '4.8 · 102 reviews',
+      stats: [{v:'$58M',k:'Sold Volume'},{v:'137',k:'Properties'},{v:'11',k:'Years'}],
+      bio: 'Born in Buenos Aires and educated at the University of Miami, Diego brings a cosmopolitan perspective to South Florida\'s most exclusive real estate. His investor clients value his ability to identify undervalued properties in emerging micro-markets — several of his early recommendations in Wynwood and Little Havana have since appreciated by more than 40%. He also manages a portfolio of ultra-luxury vacation rental properties on behalf of family office clients.',
+      specs: [['Location','Miami Beach & Coral Gables, FL'],['Languages','English, Spanish, Portuguese'],['License','FL RE #3198744'],['Years Active','11 Years'],['Avg. Days on Market','12 days'],['Specialities','Luxury, Investment, New Dev']]
+    },
+    hannah: {
+      img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80',
+      name: 'Hannah Walsh', title: 'Residential Luxury Specialist',
+      stars: '★★★★★', rating: '4.7 · 71 reviews',
+      stats: [{v:'$33M',k:'Sold Volume'},{v:'79',k:'Properties'},{v:'7',k:'Years'}],
+      bio: 'Hannah has cultivated a loyal client base across the Hamptons with her unhurried, relationship-first approach. She knows the seasonal market rhythms intimately — when to list, when to wait, and how to price for competition from New York buyers. Her listings typically attract multiple offers within 10 days, and she holds a 96% list-to-sale price ratio that is among the highest in the Eastern Long Island market.',
+      specs: [['Location','Hamptons, New York'],['Languages','English, Irish'],['License','NY RE #4418802'],['Years Active','7 Years'],['Avg. Days on Market','10 days'],['Specialities','Luxury, Rentals, Seasonal']]
+    },
+    kevin: {
+      img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80',
+      name: 'Kevin Park', title: 'Commercial Real Estate Director',
+      stars: '★★★★★', rating: '4.8 · 88 reviews',
+      stats: [{v:'$54M',k:'Sold Volume'},{v:'122',k:'Properties'},{v:'10',k:'Years'}],
+      bio: 'Kevin is a specialist in creative and tech-sector commercial real estate in Los Angeles — the studios, flexible office spaces, and campus-style developments that creative companies seek. His client roster includes production companies, design agencies, and several publicly-listed entertainment firms. Kevin\'s ability to negotiate landlord tenant agreements and navigate LA\'s complex zoning codes has saved clients millions over the years.',
+      specs: [['Location','Downtown LA & Culver City'],['Languages','English, Korean'],['License','CA DRE #02076551'],['Years Active','10 Years'],['Avg. Days on Market','16 days'],['Specialities','Commercial, Investment, Creative']]
+    },
+    naomi: {
+      img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80',
+      name: 'Naomi Sinclair', title: 'Pre-Construction & New Dev Expert',
+      stars: '★★★★★', rating: '4.9 · 76 reviews',
+      stats: [{v:'$46M',k:'Sold Volume'},{v:'88',k:'Properties'},{v:'8',k:'Years'}],
+      bio: 'Naomi has become the most recognised voice in Texas new development sales, with a particular focus on Austin\'s booming tech corridor and the upscale communities emerging north of Dallas. She works exclusively with a select group of developers and gives her clients first-access to pre-launch pricing — the most effective way to build equity before a building even breaks ground. Her investor clients typically see 15–25% appreciation between purchase and completion.',
+      specs: [['Location','Austin & Dallas, TX'],['Languages','English, French'],['License','TX RE #741882'],['Years Active','8 Years'],['Avg. Days on Market','N/A (Pre-Con)'],['Specialities','New Dev, Luxury, Investment']]
+    }
+  };
+
+  // ── Open/Close Modal ──
+  function openModal(id) {
+    const a = agents[id]; if (!a) return;
+    document.getElementById('modalImg').src = a.img;
+    document.getElementById('modalName').textContent = a.name;
+    document.getElementById('modalTitle').textContent = a.title;
+    document.getElementById('modalStars').textContent = a.stars;
+    document.getElementById('modalRating').textContent = a.rating;
+    document.getElementById('modalBio').textContent = a.bio;
+    const statsEl = document.getElementById('modalStats');
+    statsEl.innerHTML = a.stats.map(s => `<div><div class="mstat-val">${s.v}</div><div class="mstat-key">${s.k}</div></div>`).join('');
+    const specsEl = document.getElementById('modalSpecs');
+    specsEl.innerHTML = a.specs.map(([l,v]) => `<div class="modal-spec-cell"><span class="modal-spec-label">${l}</span>${v}</div>`).join('');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Filter / Search ──
+  let activeSpec = 'all';
+  function setSpec(el, val) {
+    document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    activeSpec = val;
+    filterAgents();
+  }
+  function filterAgents() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    const cards = document.querySelectorAll('#agentsGrid .agent-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const name = (card.dataset.name || '').toLowerCase();
+      const spec = (card.dataset.spec || '').toLowerCase();
+      const loc  = (card.querySelector('.ac-location')?.textContent || '').toLowerCase();
+      const matchSearch = !q || name.includes(q) || spec.includes(q) || loc.includes(q);
+      const matchSpec   = activeSpec === 'all' || spec.includes(activeSpec.toLowerCase());
+      const show = matchSearch && matchSpec;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.getElementById('agentCount').textContent = visible;
+    document.getElementById('noResults').classList.toggle('visible', visible === 0);
+  }
+
+  // ── Toast ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.style.transform = 'translateX(-50%) translateY(80px)'; }, 3000);
+  }
+</script>
+</body>
+</html>
